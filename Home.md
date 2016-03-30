@@ -4,7 +4,7 @@ _Junc_ is platform for building asynchronous applications in Ceylon.
 
 
 #### Architecture.
-![](../../images/JuncCoreArchitecture.jpg)
+![](https://github.com/JuncDev/Junc-wiki/blob/master/images/JuncCoreArchitecture.jpg)
 
 #### Content.
 [[Terminology]]
