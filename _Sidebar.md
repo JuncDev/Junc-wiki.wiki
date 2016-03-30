@@ -1,4 +1,4 @@
-[[Junc|Home]]  
+[[Junc]]  
 [[Terminology]]  
 [[Junc usage|Usage]]  
 [[Available stations|Stations]]  
