@@ -1,4 +1,5 @@
-_Junc_ is platform for building asynchronous applications in Ceylon.
+#### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/Logo.jpg width=16px> _Junc_  
+Platform for building asynchronous applications in Ceylon.
 
 #### Features.
 
@@ -17,6 +18,6 @@ _Junc_ is platform for building asynchronous applications in Ceylon.
 [[Project structure]] - repositories under _Junc_.  
 
 
-#### Architecture.
+#### Junc.core architecture.
 
 ![](https://github.com/JuncDev/Junc-wiki/blob/master/images/JuncCoreArchitecture.jpg)
