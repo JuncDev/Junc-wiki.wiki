@@ -11,8 +11,10 @@ _Junc_ is platform for building asynchronous applications in Ceylon.
 
 #### Content.
 
-[[Terminology]]  
-[[Project structure]]
+[[Terminology]] - terms _Junc_ operates with.  
+[[Usage]] - how to use _Junc_.  
+[[Stations]] - list of available _stations_.  
+[[Project structure]] - repositories under _Junc_.  
 
 
 #### Architecture.
