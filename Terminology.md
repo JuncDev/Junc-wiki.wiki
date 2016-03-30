@@ -1,4 +1,4 @@
-_Junc_ operates with following elements:
+_Junc_ operates with following elements descibed in `herd.junc.api` module (see _junc.api_ repository):
 
 #### Track and work context.
  
