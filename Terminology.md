@@ -35,7 +35,7 @@ Socket pair may be created using `Junc.socketPair`.
  
 #### Message.
  
-[[Message]] is a convinient way to exchange some data, reply on and organize some dialog.    
+`Message` is a convinient way to exchange some data, reply on and organize some dialog.    
  
  
 #### Service.
@@ -76,7 +76,7 @@ To register new workshop implement `Workshop` interface and pass an instance to 
  
 General _Junc_ workshop which provides creation of services connected using `ServiceAddress` is registered internally at _Junc_ starting.
  
- > Once _workshop_ is registered services this workshop provides may be registered using [[JuncTrack.registerService]].
+ > Once _workshop_ is registered services this workshop provides may be registered using `JuncTrack.registerService()`.
  
  
 #### Station.
