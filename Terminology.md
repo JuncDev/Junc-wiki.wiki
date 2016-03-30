@@ -81,7 +81,7 @@ General _Junc_ workshop which provides creation of services connected using `Ser
  
 ##### Station.
  
-Station is an assembly or module which works on _Junc_.  
+Station is a component or _Junc_ work unit.   
 Station may be created by implement `Station` interface and deploy an instance using `Junc.deployStation()`.  
  
  
