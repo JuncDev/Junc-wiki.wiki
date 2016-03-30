@@ -1,4 +1,4 @@
-#### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/Logo.jpg width=16px> _Junc_  
+### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/Logo.jpg width=16px> _Junc_  
 Platform for building asynchronous applications in Ceylon.
 
 #### Features.
