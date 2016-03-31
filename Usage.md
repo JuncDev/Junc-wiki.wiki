@@ -15,10 +15,10 @@ The method takes:
 is successfully started or rejected if starting is failed.  
 
 Well, _station_ is ready and it may:  
-- [register services](#service)
+- [register services](#services)
 - [connecting to services](#connecting-to-service)
-- [register connectors](#connector)
-- [register workshops](#workshop)
+- [register connectors](#connectors)
+- [register workshops](#workshops)
 
 But before going to services and connections let's look addressing approach adopted by _Junc_.
 
@@ -31,10 +31,10 @@ Within _Junc_ the exact service to be connected is defined by type of address de
 
 _Junc_ core defines only one address type - `ServiceAddress` and therefore only one type of service, called here local service. This service acts like event bus or actors and allows _point-to-many_ connections which work within current _Junc_ launching.  
 
-In order to implement other service types (TCP, file, etc) [connectors](#connector) and [workshops](#workshop) may be used.
+In order to implement other service types (TCP, file, etc) [connectors](#connectors) and [workshops](#workshops) may be used.
 
 
-### Service
+### Services
 
 
 ### Connecting to service
@@ -49,10 +49,10 @@ In order to implement other service types (TCP, file, etc) [connectors](#connect
 ### Managing tracks
 
 
-### Connector
+### Connectors
 
 
-### Workshop
+### Workshops
 
 
 ### Starting _Junc_ and deploying stations
