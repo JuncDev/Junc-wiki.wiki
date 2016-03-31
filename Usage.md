@@ -5,7 +5,7 @@
 
 First of all, one or more _stations_ have to be implemented. `Station` interface is declared in `module herd.junc.api` and contains only one method:
 ```Ceylon
-Promise<Object> start(JuncTrack track, Junc junc)
+shared formal Promise<Object> start(JuncTrack track, Junc junc);
 ```
 The method takes:
 * `Junc` argument which allows to interact with _Junc_, create some general objects and get some lifecycle values.  
