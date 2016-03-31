@@ -49,9 +49,8 @@ New service may be created using
 JuncTrack.registerService<From, To, Address>(Address address)
     given Address satisfies JuncAddress
 ```
-method.
 
-Method has following type parameters:  
+This method has following type parameters:  
 * `From` type of data will be send from service to client.  
 * `To` type of data will be send from client to service.  
 * `Address` identifies service type and type of address used to connect to service.  
