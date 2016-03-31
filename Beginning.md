@@ -171,6 +171,22 @@ Station may be deployed by two ways:
 * Calling `Railway.deployStation()` method of `Railway` object which is returned by `startJuncCore` function, see section [Starting Junc](#starting-junc) above.
 * Calling `Junc.deployStation()` method of `Junc` object  which is provided to `Station.start()` of another deployed station.
 
+And as a summary - run function intended to start the _Junc_ and deploy _echo station_ coded [above](#example):  
+
+```Ceylon
+shared void run() {
+	startJuncCore().onComplete (
+		(Railway railway) {
+			railway.deployStation(EchoStation()).onComplete (
+				(Object obj) => print("echo station is successfully deployed"),
+				(Throwable reason) => print("error while deploying echo station ``reason``")
+			);
+		}
+	);
+}
+```  
+
+
 ***
 
 Begginning tour is completed here but you might continue with:  
