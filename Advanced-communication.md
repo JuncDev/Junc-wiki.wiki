@@ -16,33 +16,47 @@ Echo service has been exampled in [[beginning|Beginning#example]] tour. Let's im
 // Message which contains String body and can be replied with String
 alias StringMessage => Message<String, String>;
 
-shared class EchoStation() {
+// echo station implementation
+shared class EchoStation() satisfies Station {
 
+   // address echo service has to listen to
    ServiceAddress echoAddress = ServiceAddress("message echo service");
 
+   // echo service connected handler
    void onEchoService(JuncTrack track)(JuncSocket<StringMessage, Nothing> socket) {
+       // listen income messages and reply on with received data
        socket.onData((StringMessage data)
            => data.reply(track.createMessage(data.body)));
    }
 
+   // echo client handler
    void onEchoClient(JuncTrack track)(JuncSocket<Nothing, StringMessage> socket) {
        String hello = "Hello!";
+       // send data to service
        socket.publish (
+         // sent data is Message!
          track.createMessage (
-           hello,
+           hello, // message body or data
+           // message reply handler - reseived message has to be equal to sent one
            (StringMessage data)
               => print("'``hello``' message is replyied with '``data.body``'"),
+           // message rejection handler
            (Throwable reason)
               => print("message is rejected with reason ``reason``")
            )
        );
    }
 
+   // station start method
    shared actual Promise<Object> start(JuncTrack track, Junc junc) {
+     // register echo service which receives messages
      return track.registerService<Nothing, StringMessage, ServiceAddress>(address)
          .compose (
+             // service registration handler
              (JuncService<String, String> service) {
+                // service has been successfuly registered! setup onConnected handler
                 service.onConnected(onEchoService(track));
+                // connect to echo service
                 return track.connect<Nothing, StringMessage, ServiceAddress>
                   (address).onComplete(onEchoClient(track));
              }
