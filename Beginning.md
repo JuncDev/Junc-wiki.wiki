@@ -20,7 +20,7 @@ Well, _station_ is ready and it may:
 - [register services](#services)
 - [connecting to services](#connecting-to-service)
 - [[register connectors|Extensions#connectors]]
-- [register workshops|Extensions#workshops]]
+- [[register workshops|Extensions#workshops]]
 
 But before going to services and connections let's look addressing approach adopted by _Junc_.
 
