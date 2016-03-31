@@ -9,7 +9,7 @@ Messages provide a way to organize dialogs: once message is received it may be r
 
 In order to use messages service has to be registered with `Message` data types.  
 
-Echo service has been exampled in [[beginning|Beginning#example]] tour. Let's implement similar echo service using messages.
+Looking on an example is possibly better than a long discussion. Let's implement echo service similar to one exampled in [[beginning|Beginning#example]] tour but using messages.
 
 ```Ceylon
 
