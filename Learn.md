@@ -125,7 +125,7 @@ As was mentioned above _Junc_ core provides only one service type, which called 
 
 ### Example
 
-Now we know everything to implement the first _station_. This station registers local echo service and connects to.
+Now we know everything to implement the first workable _station_. This station registers local echo service and connects to.
 
 ```Ceylon
 
@@ -147,7 +147,8 @@ shared class EchoStation() {
 	return track.registerService<String, String, ServiceAddress>(address).compose (
              (JuncService<String, String> service) {
                  service.onConnected(onEchoService);
-                 return track.connect<String, String, ServiceAddress>( address ).onComplete(onEchoClient);
+                 return track.connect<String, String, ServiceAddress>( address )
+                     .onComplete(onEchoClient);
              }
         );
     }
