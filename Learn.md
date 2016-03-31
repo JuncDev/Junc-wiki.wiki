@@ -38,6 +38,8 @@ In order to implement other service types (TCP, file, etc) [connectors](#connect
 
 ### Services
 
+Service may be described as unit which do some job by requesting and provides response on results.
+
 
 ### Connecting to service
 
