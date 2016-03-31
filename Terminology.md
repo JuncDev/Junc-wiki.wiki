@@ -88,3 +88,8 @@ Station may be created by implement `Station` interface and deploy an instance u
 ##### Timer.
  
 Timer is intended to run some tasks on time. To create a timer use `JuncTrack.createTimer()`.
+
+
+***
+
+Now, when terminology is clear, it is time to learn [[Junc usage|Usage]]
