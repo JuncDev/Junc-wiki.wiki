@@ -15,7 +15,7 @@ Platform for building asynchronous applications in Ceylon.
 #### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/content.jpg width=20px> Content.
 
 [[Terminology]] - terms _Junc_ operates with.  
-[[Usage]] - how to use _Junc_.  
+[[Learn]] - how to use _Junc_.  
 [[Stations]] - list of available _stations_.  
 [[Project structure]] - repositories under _Junc_.  
 
