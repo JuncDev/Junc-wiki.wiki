@@ -41,7 +41,7 @@ In order to implement other service types (TCP, file, etc) [connectors](#connect
 Service may be described as unit which do some job once requested and provides response on results.
 Service is identified by data types, address type and address value:  
 * Data types are types service receives and sends. These types may depend on address type. Type of data send to client and send to service from client may differ.  
-* Address type (declaration) identifies service type. I.e. local service, TCP, file, etc (see section [addressing](#addresing) above).  
+* Address type (declaration) identifies service type. I.e. local service, TCP, file, etc (see section [addressing](#addressing) above).  
 * Address value depends on exact service. For local service it is `String` address, for file it is file path, for TCP it is host + port, etc.  
 
 New service may be created using
@@ -84,7 +84,7 @@ Since close handler is presented the question may be raised - 'may service be cl
 * Calling `JuncService.close()` method.
 * _Track_ the service is registered on is closed.
 * _Station_ owns the service is undeployed.
-* _Workshop_ which creates the service is closed (see section [Workshops](#worshops) below).
+* _Workshop_ which creates the service is closed (see section [Workshops](#workshops) below).
 * _Junc_ is stopped.
 
 And the last question in this section - 'is it possible to register several `connected`, `error` or `close` handlers'? - Yes, it is.  
