@@ -12,10 +12,10 @@ Track is internally created station track, but you can instantiate more ones usi
 is successfully started or rejected if starting is failed.  
 
 Well, _station_ is ready and it may:  
-* [register services](#Service)
-* [connecting to some service](#Connecting-to-service)
-* [register connector](#Connector)
-* [register workshop](#Workshop)
+- [register services](#service)
+- [connecting to some service](#connecting-to-service)
+- [register connector](#connector)
+- [register workshop](#workshop)
 
 
 ### Address
