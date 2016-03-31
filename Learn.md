@@ -56,7 +56,7 @@ This method has following type parameters:
 * `Address` identifies service type and type of address used to connect to service.  
 
 > `From` and `To` types may not be any but exact service type may put some type restrictions.
-  For example, _TCP_ service may restrict `From` and `To` types to `Byte[]` of something similar.
+  For example, _TCP_ service may restrict `From` and `To` types to `Byte[]` or something similar.
   If service is registered or connected with unapropriate types the error is returned.
 
 `registerService` method takes only one argument - exact value of `Address` the service has to listen to.  
