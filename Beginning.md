@@ -136,16 +136,19 @@ shared class EchoStation() satisfies Station {
 
     // handler - echo service connected
     void onEchoService(JuncSocket<String, String> socket) {
-      socket.onData((String data) => socket.publish(data));
+        // listen data emission and resend it back
+        socket.onData((String data) => socket.publish(data));
     }
 
     // handler - echo client connection established
     void onEchoClient(JuncSocket<String, String> socket) {
-      String hello = "Hello!";
-      socket.onData (
-        (String data) => print("sent ``hello`` and received ``data``")
-      );
-      socket.publish(hello);
+        String hello = "Hello!";
+        // listen data emission - it must be the same as sent 'hello'
+        socket.onData (
+            (String data) => print("sent ``hello`` and received ``data``")
+        );
+        // send data to service
+        socket.publish(hello);
     }
 
     // station start method
