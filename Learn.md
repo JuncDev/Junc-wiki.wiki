@@ -46,7 +46,8 @@ Service is identified by data types, address type and address value:
 
 New service may be created using
 ```Ceylon
-JuncTrack.registerService<From, To, Address>(Address address) given Address satisfies JuncAddress
+JuncTrack.registerService<From, To, Address>(Address address)
+    given Address satisfies JuncAddress
 ```
 method.
 
