@@ -139,7 +139,9 @@ shared class EchoStation() {
 
     void onEchoClient(JuncSocket<String, String> socket) {
       String hello = "Hello!";
-      socket.onData((String data) => print("sent ``hello`` and received ``data``"));
+      socket.onData (
+        (String data) => print("sent ``hello`` and received ``data``")
+      );
       socket.publish(hello);
     }
 
