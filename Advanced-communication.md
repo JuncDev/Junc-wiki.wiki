@@ -9,7 +9,7 @@ Messages provide a way to organize dialogs: once message is received it may be r
 
 In order to use messages service has to be registered with `Message` data types.  
 
-Looking on an example is possibly better than a long discussion. Let's implement echo service similar to one exampled in [[beginning|Beginning#example]] tour but using messages.
+Looking on an example is possibly better than a long discussion. Let's implement echo service similar to one exampled in [[beginning|Beginning#example]] tour.
 
 ```Ceylon
 
@@ -66,6 +66,12 @@ shared class EchoStation() satisfies Station {
 }
 
 ```
+
+Both ways - exchanging data via pure socket or using message are similar but have some difference:  
+* Pure socket may have any number of handlers while message has only one handler.  
+* When socket received data the reason it comes is not so obvious while message is replied on well-known request.  
+* Socket may use type narrowing and [eventing](#eventing) while message operates only with some kind _final_ type.  
+* Messages are not applicable with some services (for example, TCP clients and servers), while sockets are rather general and may be used in many cases.
 
 
 ### Eventing
