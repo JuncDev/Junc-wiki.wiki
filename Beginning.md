@@ -66,7 +66,7 @@ Once service is registered it may listen on:
 * Income connections using `JuncService.onConnected()` method, which is declared as follow  
 ```Ceylon
 Registration onConnected<Receive, Send> (
-    void connected(JuncSocket<Receive, Send> socket
+    void connected(JuncSocket<Receive, Send> socket)
 )
 	given Receive satisfies To
 	given Send satisfies From;
