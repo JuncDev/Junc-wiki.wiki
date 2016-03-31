@@ -60,17 +60,51 @@ This method has following type parameters:
   If service is registered or connected with unapropriate types the error is returned.
 
 `registerService` method takes only one argument - exact value of `Address` the service has to listen to.  
+The method returnes `Promise` resolved with `JuncService` which represents registered service or rejected with some error if occured.
 
+Once service is registered it may listen on:  
+* Income connections using  
+```Ceylon
+JuncService.onConnected<Receive, Send>(void connected(JuncSocket<Receive, Send> socket)
+	given Receive satisfies To
+	given Send satisfies From;
+```
 
+  where `connected` is income connection handler.
+* Errors using `JuncService.onError(void error(Throwable err))`, where `error` is error handler.
+* Closing using `JuncService.onClose(void close()), where `close` is close handler.
+
+`Connected` handler takes `JuncSocket`, which implements _emitter-publisher_ pattern and may be used to exchange data with client.  
+
+> `Connected` handler may be registered using narrowing types of service. 
+
+Is it possible to register several `connected`, `error` or `close` handlers? - Yes, it is.  
+
+Since close handler is presented the question may be raised - 'may service be closed outside'? The answer is yes, it may be. Here is list of cases when service is giong to be closed and `close` handlers are called:  
+* Calling `JuncService.close()` method.
+* _Track_ the service is registered on is closed.
+* _Station_ owns the service is undeployed.
+* _Workshop_ which creates the service is closed (see section [Workshops](#worshops) below).
+* _Junc_ is stopped.
+
+This, basically, everything about services, let's learn how to connect to services.
 
 
 ### Connecting to service
+
+
+### Example
+
 
 
 ### Messages
 
 
 ### Eventing approach 
+
+
+### Scalability
+
 
 
 ### Managing tracks
