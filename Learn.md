@@ -40,9 +40,9 @@ In order to implement other service types (TCP, file, etc) [connectors](#connect
 
 Service may be described as unit which do some job once requested and provides response on results.
 Service is identified by data types, address type and address value:  
-* data types are types service receives and sends, these types may depend on address type  
-* address type identifies service type, i.e. local service, TCP, file, etc (see section [addressing](#addresing) above)  
-* address value depends on exact service, for local service it is `String` address, for file it is file path, for TCP it is host + port, etc  
+* Data types are types service receives and sends. These types may depend on address type. Type of data send to client and send to service from client may differ.  
+* Address type (declaration) identifies service type. I.e. local service, TCP, file, etc (see section [addressing](#addresing) above).  
+* Address value depends on exact service. For local service it is `String` address, for file it is file path, for TCP it is host + port, etc.  
 
 Each service satisfies `JuncService` interface which is declared in `module herd.junc.api`.  
 
