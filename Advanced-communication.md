@@ -18,36 +18,36 @@ alias StringMessage => Message<String, String>;
 
 shared class EchoStation() {
 
-    ServiceAddress echoAddress = ServiceAddress("message echo service");
+   ServiceAddress echoAddress = ServiceAddress("message echo service");
 
-    void onEchoService(JuncTrack track)(JuncSocket<StringMessage, Nothing> socket) {
-        socket.onData((StringMessage data)
-            => data.reply(track.createMessage(data.body)));
-    }
+   void onEchoService(JuncTrack track)(JuncSocket<StringMessage, Nothing> socket) {
+       socket.onData((StringMessage data)
+           => data.reply(track.createMessage(data.body)));
+   }
 
-    void onEchoClient(JuncTrack track)(JuncSocket<Nothing, StringMessage> socket) {
-        String hello = "Hello!";
-        socket.publish (
-          track.createMessage (
-            hello,
-            (StringMessage data)
-               => print("'``hello``' message is replyied with '``data.body``'"),
-            (Throwable reason)
-               => print("message is rejected with reason ``reason``")
-            )
-        );
-    }
+   void onEchoClient(JuncTrack track)(JuncSocket<Nothing, StringMessage> socket) {
+       String hello = "Hello!";
+       socket.publish (
+         track.createMessage (
+           hello,
+           (StringMessage data)
+              => print("'``hello``' message is replyied with '``data.body``'"),
+           (Throwable reason)
+              => print("message is rejected with reason ``reason``")
+           )
+       );
+   }
 
-    shared actual Promise<Object> start(JuncTrack track, Junc junc) {
-       return track.registerService<Nothing, StringMessage, ServiceAddress>(address)
-          .compose (
-              (JuncService<String, String> service) {
-                 service.onConnected(onEchoService(track));
-                 return track.connect<Nothing, StringMessage, ServiceAddress>
-                    (address).onComplete(onEchoClient(track));
-              }
-          );
-      }
+   shared actual Promise<Object> start(JuncTrack track, Junc junc) {
+     return track.registerService<Nothing, StringMessage, ServiceAddress>(address)
+         .compose (
+             (JuncService<String, String> service) {
+                service.onConnected(onEchoService(track));
+                return track.connect<Nothing, StringMessage, ServiceAddress>
+                  (address).onComplete(onEchoClient(track));
+             }
+         );
+     }
 }
 
 ```
