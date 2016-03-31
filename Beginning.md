@@ -120,7 +120,7 @@ Both service and client use `JuncSocket` to communicate to each other. The socke
 
 As was mentioned above _Junc_ core provides only one service type, which called _local_ and may be registered and connected using `ServiceAddress`. At the same time local services don't have any restrictions on send/receive data types.  
 
-> Another service types may be implemented using [[connectors|Extensions#connectors]] and
+> Other service types may be implemented with [[connectors|Extensions#connectors]] and
   [[workshops|Extensions#workshops]].  
 
 
