@@ -17,6 +17,8 @@ Well, _station_ is ready and it may:
 - [register connector](#connector)
 - [register workshop](#workshop)
 
+But before going to services and connections let's look addressing approach adopted by _Junc_.
+
 
 ### Address
 
