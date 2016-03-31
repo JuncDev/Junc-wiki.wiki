@@ -157,6 +157,8 @@ shared class EchoStation() {
 
 ```
 
+> Of course, it is not required to connect to registered service from the same station or track. Any station and track may do this.
+
 This is workable station but it still need to be deployed on _Junc_. See section [Deploying stations](#deploying-stations) below in order to learn how. But before going to the doplyement we will learn how to start the _Junc_.
 
 ### Starting _Junc_ 
@@ -188,6 +190,16 @@ shared void run() {
 	);
 }
 ```  
+
+
+### Tracks
+
+At the end of beginning tour let's say a couple words about tracks. Tracks are like nervous system of _Junc_ and every function is always called on some specific track. Moreover it is guaranteed that everything registered or created on some track works on that and only that track, i.e. all subsequent functions are called on that track.
+For example, if service is registered on some track all corresponding functions of connections, socket, listeners etc are called on that track. The same is true for client sockets.  
+
+Such system solves racing and synchronization issues. Simply, if all you do works on a one track you may forget about synchronization. At the same time exchanging data with `JuncSocket` allows to interact with other services in effective asynchronous way.  
+
+More details about tracks see in [[Scalability]] page.  
 
 
 ***
