@@ -2,7 +2,9 @@
 [[Learn]]  
 * [[Terminology]]  
 * [[Beginning]]  
-* [[Advanced communication]]
+* [[Advanced communication]]  
+* [[Scalability]]  
+* [[Extensions]]  
 * [[General Junc options]]  
 
 [[Available stations|Stations]]  
