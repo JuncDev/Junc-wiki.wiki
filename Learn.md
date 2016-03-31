@@ -62,6 +62,6 @@ In order to implement other service types (TCP, file, etc) [connectors](#connect
 
 ### Deploying stations
 
-Stations make _Junc_ to be configurable. You deploy only that _stations_ you really need.
+Stations make _Junc_ to be configurable. You deploy only that stations you really need.
 
 
