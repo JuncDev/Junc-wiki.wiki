@@ -129,7 +129,7 @@ Now we know everything to implement the first workable _station_. This station r
 
 ```Ceylon
 
-shared class EchoStation() {
+shared class EchoStation() satisfies Station {
 
     // address implementing echo service has to listen to
     ServiceAddress echoAddress = ServiceAddress("echo service");
