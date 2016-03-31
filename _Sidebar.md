@@ -2,6 +2,6 @@
 [[Terminology]]  
 Learn
 * [[Basic|Learn]]  
-* [[Junc start options]]
+* [[General Junc options]]  
 [[Available stations|Stations]]  
 [[Project structure]]  
