@@ -144,14 +144,15 @@ shared class EchoStation() {
     }
 
     shared actual Promise<Object> start(JuncTrack track, Junc junc) {
-       return track.registerService<String, String, ServiceAddress>(address).compose (
-       (JuncService<String, String> service) {
-          service.onConnected(onEchoService);
-          return track.connect<String, String, ServiceAddress>(address)
-               .onComplete(onEchoClient);
-          }
-      );
-  }
+       return track.registerService<String, String, ServiceAddress>(address)
+         .compose (
+            (JuncService<String, String> service) {
+              service.onConnected(onEchoService);
+              return track.connect<String, String, ServiceAddress>(address)
+                 .onComplete(onEchoClient);
+            }
+        );
+    }
 }
 
 ```
