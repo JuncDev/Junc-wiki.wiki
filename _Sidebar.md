@@ -1,7 +1,7 @@
 [[Junc|Home]]  
-Learn  
+[[Learn]]  
 * [[Terminology]]  
-* [[Basic|Learn]]  
+* [[Beginning|Beginning]]  
 * [[General Junc options]]  
 
 [[Available stations|Stations]]  
