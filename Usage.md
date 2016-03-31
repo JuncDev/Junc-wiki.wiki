@@ -3,11 +3,14 @@
 
 ### Stations
 
-First of all one or more _stations_ have to be implemented.  
-`Station` interface contains only one method - 	`Promise<Object> start(JuncTrack track, Junc junc)`
-which takes `JuncTrack` and `Junc` arguments.  
-`Junc` argument allows to interact with _Junc_, create some general objects and get some lifecycle values.  
-Track is internally created station track, but you can instantiate more ones using `Junc.newTrack()` method.  
+First of all, one or more _stations_ have to be implemented. `Station` interface is declared in `module herd.junc.api` and contains only one method:
+```Ceylon
+Promise<Object> start(JuncTrack track, Junc junc)
+```
+The method takes:
+* `Junc` argument which allows to interact with _Junc_, create some general objects and get some lifecycle values.  
+* `JuncTrack` argument which is internally created station track, but you can instantiate more tracks using `Junc.newTrack()` method, see [Managing tracks](#managing-tracks).  
+
 `Start` method has to return `promise` resolved with some `Object` (doesn't matter exact value of) if _station_
 is successfully started or rejected if starting is failed.  
 
