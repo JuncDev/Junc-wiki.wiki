@@ -177,4 +177,5 @@ Begginning tour is completed here but you might continue with:
 * [[Advanced communication]].  
 * [[Scalability]].  
 * [[Extensions]].  
+* [[Monitoring]].  
 * [[Available stations|Stations]].
