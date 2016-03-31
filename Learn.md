@@ -14,6 +14,8 @@ The method takes:
 `Start` method has to return `promise` resolved with some `Object` (doesn't matter exact value of) if _station_
 is successfully started or rejected if starting is failed.  
 
+The `start` method is called internally by _Junc_ when station is [deploying](#deploying-stations).  
+
 Well, _station_ is ready and it may:  
 - [register services](#services)
 - [connecting to services](#connecting-to-service)
@@ -55,5 +57,11 @@ In order to implement other service types (TCP, file, etc) [connectors](#connect
 ### Workshops
 
 
-### Starting _Junc_ and deploying stations
+### Starting _Junc_ 
+
+
+### Deploying stations
+
+Stations make _Junc_ to be configurable. You deploy only that _stations_ you really need.
+
 
