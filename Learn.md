@@ -11,7 +11,7 @@ The method takes:
 * `JuncTrack` argument which is internally created station track, but you can instantiate more tracks using `Junc.newTrack()` method, see [managing tracks](#managing-tracks).  
 * `Junc` argument which allows to interact with _Junc_ itself, create some general objects and get some lifecycle values.  
 
-`Start` method has to return `promise` resolved with some `Object` (doesn't matter exact value of) if _station_
+`Start` method has to return `Promise` resolved with some `Object` (doesn't matter exact value of) if _station_
 is successfully started or rejected if starting is failed.  
 
 The `start` method is called internally by _Junc_ when station is [deploying](#deploying-stations).  
@@ -63,18 +63,19 @@ This method has following type parameters:
 The method returnes `Promise` resolved with `JuncService` which represents registered service or rejected with some error if occured.
 
 Once service is registered it may listen on:  
-* Income connections using  
+* Income connections using `JuncService.onConnected()` method, which is declared as follow  
 ```Ceylon
-JuncService.onConnected<Receive, Send> (
+Registration onConnected<Receive, Send> (
     void connected(JuncSocket<Receive, Send> socket
 )
 	given Receive satisfies To
 	given Send satisfies From;
-```
-
-  where `connected` is income connection handler.
+```  
+  where `connected` is income connection handler.  
 * Errors using `JuncService.onError(void error(Throwable err))`, where `error` is error handler.
 * Closing using `JuncService.onClose(void close()), where `close` is close handler.
+
+All methods `onConnected`, `onError` and `onClose` return `Registration` object, which may cancel the listener registration.
 
 `Connected` handler takes `JuncSocket`, which implements _emitter-publisher_ pattern and may be used to exchange data with client.  
 
@@ -84,18 +85,43 @@ Since close handler is presented the question may be raised - 'may service be cl
 * Calling `JuncService.close()` method.
 * _Track_ the service is registered on is closed.
 * _Station_ owns the service is undeployed.
-* _Workshop_ which creates the service is closed (see section [Workshops](#workshops) below).
+* _Workshop_ which has created the service is closed (see section [Workshops](#workshops) below).
 * _Junc_ is stopped.
 
 And the last question in this section - 'is it possible to register several `connected`, `error` or `close` handlers'? - Yes, it is.  
 
-This, basically, everything about services, let's learn how to connect to services.
+This, basically, everything about services, next section shows how to connect to a service.
 
 
-### Connecting to service
+### Connecting to a service
+
+Connection request provides the same `JuncSocket` as service connection listener. So, service and client communicate with the same approach. To connect to some service call  `JuncTrack.connect()` method, which is declared as follow:  
+```Ceylon
+	Promise<JuncSocket<To, From>> connect<To, From, Address> (
+		"Address to connect to." Address address
+	) given Address satisfies JuncAddress;
+```  
+
+The method takes the same type parameters as `JuncTrack.registerService()` (see section [Services](#services) above).
+
+> If service is registered using `union` types like `String|Integer` it is possible to connect to using narrow type, like just `String` in the given case.  
+
+Connection method returns `Promise` resolved with `JuncSocket` which may be used to communicate to service.
 
 
-### Example
+### JuncSocket
+
+Both service and client use `JuncSocket` to communicate to each other. The socket provides:  
+* Data publishing with `publish`, error publishing with `error` and closing with `close`.  
+* Corresponding subscriptions `onData`, `onError` and `onClose` to recipient publishing.  
+
+
+### Local services
+
+As was mentioned above _Junc_ core provides only one service type, which called _local_ and may be registered and connected using `ServiceAddress`. At the same time local services don't have any restrictions on send/receive data types.  
+
+> In order to implement another service type see sections [connectors](#connectors) and [workshops](#workshops) below.  
+
 
 
 
