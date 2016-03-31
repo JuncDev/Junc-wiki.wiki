@@ -3,7 +3,7 @@
 
 ### Stations
 
-First of all, one or more _stations_, which are _Junc_ work unit, have to be implemented. `Station` interface is declared in `module herd.junc.api` and contains only one method:
+First of all, one or more _stations_, which are _Junc_ work units, have to be implemented. `Station` interface is declared in `module herd.junc.api` and contains only one method:
 ```Ceylon
 shared formal Promise<Object> start(JuncTrack track, Junc junc);
 ```
