@@ -135,24 +135,24 @@ shared class EchoStation() {
     ServiceAddress echoAddress = ServiceAddress("echo service");
 
     void onEchoService(JuncSocket<String, String> socket) {
-	socket.onData((String data) => socket.publish(data));
+      socket.onData((String data) => socket.publish(data));
     }
 
     void onEchoClient(JuncSocket<String, String> socket) {
-         String hello = "Hello!";
-	socket.onData((String data) => print("sent ``hello`` and received ``data``"));
-	socket.publish(hello);
+      String hello = "Hello!";
+      socket.onData((String data) => print("sent ``hello`` and received ``data``"));
+      socket.publish(hello);
     }
 
     shared actual Promise<Object> start(JuncTrack track, Junc junc) {
-	return track.registerService<String, String, ServiceAddress>(address).compose (
-             (JuncService<String, String> service) {
-                 service.onConnected(onEchoService);
-                 return track.connect<String, String, ServiceAddress>(address)
-                     .onComplete(onEchoClient);
-             }
-        );
-    }
+       return track.registerService<String, String, ServiceAddress>(address).compose (
+       (JuncService<String, String> service) {
+          service.onConnected(onEchoService);
+          return track.connect<String, String, ServiceAddress>(address)
+               .onComplete(onEchoClient);
+          }
+      );
+  }
 }
 
 ```
