@@ -25,7 +25,7 @@ But before going to services and connections let's look addressing approach adop
 
 ### Addressing
 
-One of the _Junc_ idea is to interact with any service (local, TCP, http, file or other) using only one aprroach.
+One of the _Junc_ idea is to interact with any service (local, TCP, http, file or other) using common aprroach.
 This approach is based on emitter-publisher pattern. At the same time connecting to specific service requires some specific parameters. For example, _TCP_ requires host, port and optionally SSL/TLS data, _file_ requires path, etc...
 Within _Junc_ the exact service to be connected is defined by type of address declaration and the given declaration identifies all required parameters. Each address declaration has to be extended from `JuncAddress` declared in `module herd.junc.api`.  
 
