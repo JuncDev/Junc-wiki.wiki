@@ -54,7 +54,8 @@ shared class EchoStation() satisfies Station {
          .compose (
              // service registration handler
              (JuncService<String, String> service) {
-                // service has been successfuly registered! setup onConnected handler
+                // service has been successfuly registered!
+                // setup onConnected handler
                 service.onConnected(onEchoService(track));
                 // connect to echo service
                 return track.connect<Nothing, StringMessage, ServiceAddress>
