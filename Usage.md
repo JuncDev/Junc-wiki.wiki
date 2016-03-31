@@ -1,7 +1,7 @@
 
 > See [[Terminology]] which describes some terms used here.
 
-### Stations.
+### Stations
 
 First of all one or more _stations_ have to be implemented.  
 `Station` interface contains only one method - 	`Promise<Object> start(JuncTrack track, Junc junc)`
@@ -12,30 +12,30 @@ Track is internally created station track, but you can instantiate more ones usi
 is successfully started or rejected if starting is failed.  
 
 Well, _station_ is ready and it may:  
-* [register services](#Service.)
-* [connecting to some service](#Connecting-to-service.)
-* [register connector](#Connector.)
-* [register workshop](#Workshop.)
+* [register services](#Service)
+* [connecting to some service](#Connecting-to-service)
+* [register connector](#Connector)
+* [register workshop](#Workshop)
 
 
-### Address.
+### Address
 
 
 
-### Service.
+### Service
 
 
-### Connecting to service.
+### Connecting to service
 
 
-### Managing tracks.
+### Managing tracks
 
 
-### Connector.
+### Connector
 
 
-### Workshop.
+### Workshop
 
 
-### Starting _Junc_ and deploying stations.
+### Starting _Junc_ and deploying stations
 
