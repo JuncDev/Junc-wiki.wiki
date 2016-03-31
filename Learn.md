@@ -31,7 +31,7 @@ One of the _Junc_ idea is to interact with any services (local, TCP, http, file 
 This approach is based on emitter-publisher pattern. At the same time connecting to specific service requires some specific parameters. For example, _TCP_ requires host, port and optionally SSL/TLS data, _file_ requires path, etc...
 Within _Junc_ the exact service to be connected is defined by type of address declaration and the given declaration identifies all required parameters. Each address declaration has to be extended from `JuncAddress` declared in `module herd.junc.api`.  
 
-_Junc_ core defines only one address type - `ServiceAddress` and therefore only one type of service, called here _local service_. This service acts like event bus or actors and allows _point-to-many_ connections which work within current _Junc_ launching.  
+_Junc_ core defines only one address type - `ServiceAddress` and therefore only one type of service, called here _local service_. This service acts with similar aims as event bus or actors and allows _point-to-many_ connections which work within current _Junc_ launching.  
 
 In order to implement other service types (TCP, file, etc) [connectors](#connectors) and [workshops](#workshops) may be used.
 
