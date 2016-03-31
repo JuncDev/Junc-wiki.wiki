@@ -1,7 +1,8 @@
 [[Junc|Home]]  
 [[Learn]]  
 * [[Terminology]]  
-* [[Beginning|Beginning]]  
+* [[Beginning]]  
+* [[Advanced communication]]
 * [[General Junc options]]  
 
 [[Available stations|Stations]]  
