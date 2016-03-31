@@ -156,7 +156,7 @@ shared class EchoStation() {
 
 ```
 
-This is workable station but it still need to be deployed on _Junc_. See section [Deploying stations](#deploying-stations) below to learn how. But before going to the doplyement we will learn how to start _Junc_.
+This is workable station but it still need to be deployed on _Junc_. See section [Deploying stations](#deploying-stations) below in order to learn how. But before going to the doplyement we will learn how to start the _Junc_.
 
 ### Starting _Junc_ 
 
