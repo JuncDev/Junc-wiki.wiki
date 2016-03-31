@@ -31,7 +31,7 @@ One of the _Junc_ idea is to interact with any services (local, TCP, http, file 
 This approach is based on emitter-publisher pattern. At the same time connecting to specific service requires some specific parameters. For example, _TCP_ requires host, port and optionally SSL/TLS data, _file_ requires path, etc...
 Within _Junc_ the exact service to be connected is defined by type of address declaration and the given declaration identifies all required parameters. Each address declaration has to be extended from `JuncAddress` declared in `module herd.junc.api`.  
 
-_Junc_ core defines only one address type - `ServiceAddress` and therefore only one type of service, called here _local service_. This service acts with similar aims as event bus or actors and allows _point-to-many_ connections which work within current _Junc_ launching.  
+_Junc_ core defines only one address type - `ServiceAddress` and therefore only one type of service, called here _local service_. This service acts with similar aims as event bus or actors and allows _point-to-point_ connections which work within current _Junc_ launching.  
 
 In order to implement other service types (TCP, file, etc) [connectors](#connectors) and [workshops](#workshops) may be used.
 
@@ -123,6 +123,46 @@ As was mentioned above _Junc_ core provides only one service type, which called 
 > In order to implement another service type see sections [connectors](#connectors) and [workshops](#workshops) below.  
 
 
+### Example
+
+Now we know everything to implement the first _station_. This station registers local echo service and connects to.
+
+```Ceylon
+
+shared class EchoStation() {
+
+    ServiceAddress echoAddress = ServiceAddress("echo service");
+
+    void onEchoService(JuncSocket<String, String> socket) {
+	socket.onData((String data) => socket.publish(data));
+    }
+
+    void onEchoClient(JuncSocket<String, String> socket) {
+         String hello = "Hello!";
+	socket.onData((String data) => print("sent ``hello`` and received ``data``"));
+	socket.publish(hello);
+    }
+
+    shared actual Promise<Object> start(JuncTrack track, Junc junc) {
+	return track.registerService<String, String, ServiceAddress>(address).compose (
+             (JuncService<String, String> service) {
+                 service.onConnected(onEchoService);
+                 return track.connect<String, String, ServiceAddress>( address ).onComplete(onEchoClient);
+             }
+        );
+    }
+}
+
+```
+
+This is workable station but it still need to be deployed on _Junc_. See section [Deploying stations](#deploying-stations) below to learn how. But before going to the doplyement we will laarn howto start _Junc_.
+
+### Starting _Junc_ 
+
+
+### Deploying stations
+
+Stations make _Junc_ be configurable. You deploy only that stations you really need.
 
 
 ### Messages
@@ -134,7 +174,6 @@ As was mentioned above _Junc_ core provides only one service type, which called 
 ### Scalability
 
 
-
 ### Managing tracks
 
 
@@ -143,12 +182,5 @@ As was mentioned above _Junc_ core provides only one service type, which called 
 
 ### Workshops
 
-
-### Starting _Junc_ 
-
-
-### Deploying stations
-
-Stations make _Junc_ be configurable. You deploy only that stations you really need.
 
 
