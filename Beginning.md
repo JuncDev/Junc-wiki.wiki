@@ -178,8 +178,10 @@ shared void run() {
 	startJuncCore().onComplete (
 		(Railway railway) {
 			railway.deployStation(EchoStation()).onComplete (
-				(Object obj) => print("echo station is successfully deployed"),
-				(Throwable reason) => print("error while deploying echo station ``reason``")
+				(Object obj)
+				  => print("echo station is successfully deployed"),
+				(Throwable reason)
+				  => print("error while deploying echo station ``reason``")
 			);
 		}
 	);
