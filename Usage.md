@@ -16,9 +16,9 @@ is successfully started or rejected if starting is failed.
 
 Well, _station_ is ready and it may:  
 - [register services](#service)
-- [connecting to some service](#connecting-to-service)
-- [register connector](#connector)
-- [register workshop](#workshop)
+- [connecting to services](#connecting-to-service)
+- [register connectors](#connector)
+- [register workshops](#workshop)
 
 But before going to services and connections let's look addressing approach adopted by _Junc_.
 
