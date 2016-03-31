@@ -3,14 +3,39 @@
 
 ### Stations.
 
-First of all one or more _stations_ have to be implemented.
+First of all one or more _stations_ have to be implemented.  
+`Station` interface contains only one method - 	`Promise<Object> start(JuncTrack track, Junc junc)`
+which takes `JuncTrack` and `Junc` arguments.  
+`Junc` argument allows to interact with _Junc_, create some general objects and get some lifecycle values.  
+Track is internally created station track, but you can instantiate more ones using `Junc.newTrack()` method.  
+`Start` method has to return `promise` resolved with some `Object` (doesn't matter exact value of) if _station_
+is successfully started or rejected if starting is failed.  
 
-### Addresses.
+Well, _station_ is ready and it may:  
+* [[register services|Usage#Service.]]
+* [[connecting to some service|Usage#Connecting to service.]]
+* [[register connector|Usage#Connector.]]
+* [[register workshop|Usage#Workshop.]]
+
+
+### Address.
 
 
 
-### Services.
+### Service.
+
+
+### Connecting to service.
 
 
 ### Managing tracks.
+
+
+### Connector.
+
+
+### Workshop.
+
+
+### Starting _Junc_ and deploying stations.
 
