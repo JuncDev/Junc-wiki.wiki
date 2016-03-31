@@ -46,6 +46,9 @@ Service is identified by data types, address type and address value:
 
 Each service satisfies `JuncService` interface which is declared in `module herd.junc.api`.  
 
+New service may be created using `JuncTrack.registerService<From, To, Address>(Address address) given Address satisfies JuncAddress` method.
+
+
 
 ### Connecting to service
 
