@@ -131,12 +131,15 @@ Now we know everything to implement the first workable _station_. This station r
 
 shared class EchoStation() {
 
+    // address implementing echo service has to listen to
     ServiceAddress echoAddress = ServiceAddress("echo service");
 
+    // handler - echo service connected
     void onEchoService(JuncSocket<String, String> socket) {
       socket.onData((String data) => socket.publish(data));
     }
 
+    // handler - echo client connection established
     void onEchoClient(JuncSocket<String, String> socket) {
       String hello = "Hello!";
       socket.onData (
@@ -145,15 +148,20 @@ shared class EchoStation() {
       socket.publish(hello);
     }
 
+    // station start method
     shared actual Promise<Object> start(JuncTrack track, Junc junc) {
+       // register echo service
        return track.registerService<String, String, ServiceAddress>(address)
          .compose (
-            (JuncService<String, String> service) {
-              service.onConnected(onEchoService);
-              return track.connect<String, String, ServiceAddress>(address)
-                 .onComplete(onEchoClient);
-            }
-        );
+             // service registration handler
+             (JuncService<String, String> service) {
+                // service has been registered - listen connection
+                service.onConnected(onEchoService);
+                // establish connection to echo service
+                return track.connect<String, String, ServiceAddress>(address)
+                  .onComplete(onEchoClient);
+              }
+         );
     }
 }
 
@@ -180,16 +188,19 @@ And as a summary - run function intended to start the _Junc_ and deploy _echo st
 
 ```Ceylon
 shared void run() {
-	startJuncCore().onComplete (
-		(Railway railway) {
-			railway.deployStation(EchoStation()).onComplete (
-				(Object obj)
-				  => print("echo station is successfully deployed"),
-				(Throwable reason)
-				  => print("error while deploying echo station ``reason``")
-			);
-		}
-	);
+    // starting Junc
+    startJuncCore().onComplete (
+        // listen the Junc is started
+        (Railway railway) {
+            // deploying echo station
+            railway.deployStation(EchoStation()).onComplete (
+                (Object obj)
+                    => print("echo station is successfully deployed"),
+                (Throwable reason)
+                    => print("error while deploying echo station ``reason``")
+            );
+        }
+    );
 }
 ```  
 
