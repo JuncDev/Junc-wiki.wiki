@@ -80,14 +80,14 @@ JuncService.onConnected<Receive, Send> (
 
 > `Connected` handler may be registered using narrowing types of service. 
 
-Is it possible to register several `connected`, `error` or `close` handlers? - Yes, it is.  
-
 Since close handler is presented the question may be raised - 'may service be closed outside'? The answer is yes, it may be. Here is list of cases when service is giong to be closed and `close` handlers are called:  
 * Calling `JuncService.close()` method.
 * _Track_ the service is registered on is closed.
 * _Station_ owns the service is undeployed.
 * _Workshop_ which creates the service is closed (see section [Workshops](#worshops) below).
 * _Junc_ is stopped.
+
+And the last question in this section - 'is it possible to register several `connected`, `error` or `close` handlers'? - Yes, it is.  
 
 This, basically, everything about services, let's learn how to connect to services.
 
