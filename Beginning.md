@@ -199,6 +199,8 @@ For example, if service is registered on some track all corresponding functions 
 
 Such system solves racing and synchronization issues. Simply, if all you do works on a one track you may forget about synchronization. At the same time exchanging data with `JuncSocket` allows to interact with service worked on another track in effective asynchronous way.  
 
+> Note: track is not the same as thread! Several tracks may work on the same thread and tracks may be redistributed by the threads at any time in order to reach optimal load level.  
+
 More details about tracks see in [[Scalability]] page.  
 
 
