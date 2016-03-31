@@ -9,6 +9,7 @@ Platform for building asynchronous applications in Ceylon.
 * Configurable and extensible using components which are called _stations_ and are _Junc_ work units.
 * Event driven with point-to-many connections or request - response pattern.
 * Runtime scalability using _services_ which listen connections to and are responsible for request processing.
+* Interaction with any services (local, TCP, file, http, etc) using common unified approach.
 
 
 #### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/content.jpg width=20px> Content.
