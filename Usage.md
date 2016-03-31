@@ -8,8 +8,8 @@ First of all, one or more _stations_ have to be implemented. `Station` interface
 shared formal Promise<Object> start(JuncTrack track, Junc junc);
 ```
 The method takes:
-* `Junc` argument which allows to interact with _Junc_, create some general objects and get some lifecycle values.  
 * `JuncTrack` argument which is internally created station track, but you can instantiate more tracks using `Junc.newTrack()` method, see [Managing tracks](#managing-tracks).  
+* `Junc` argument which allows to interact with _Junc_, create some general objects and get some lifecycle values.  
 
 `Start` method has to return `promise` resolved with some `Object` (doesn't matter exact value of) if _station_
 is successfully started or rejected if starting is failed.  
