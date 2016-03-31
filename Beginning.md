@@ -97,9 +97,8 @@ This, basically, everything about services, next section shows how to connect to
 
 Connection request provides the same `JuncSocket` as service connection listener. So, service and client communicate with the same approach. To connect to some service call  `JuncTrack.connect()` method, which is declared as follow:  
 ```Ceylon
-	Promise<JuncSocket<To, From>> connect<To, From, Address> (
-		"Address to connect to." Address address
-	) given Address satisfies JuncAddress;
+Promise<JuncSocket<To, From>> connect<To, From, Address>(Address address)
+  given Address satisfies JuncAddress;
 ```  
 
 The method takes the same type parameters as `JuncTrack.registerService()` (see section [Services](#services) above).
