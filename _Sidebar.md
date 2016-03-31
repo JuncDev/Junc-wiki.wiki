@@ -1,7 +1,8 @@
 [[Junc|Home]]  
-[[Terminology]]  
-Learn
+Learn  
+* [[Terminology]]  
 * [[Basic|Learn]]  
 * [[General Junc options]]  
+
 [[Available stations|Stations]]  
 [[Project structure]]  
