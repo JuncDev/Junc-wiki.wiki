@@ -1,5 +1,5 @@
 [[Junc|Home]]  
 [[Terminology]]  
-[[Junc usage|Usage]]  
+[[Learn|Learn]]  
 [[Available stations|Stations]]  
 [[Project structure]]  
