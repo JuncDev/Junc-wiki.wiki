@@ -44,9 +44,23 @@ Service is identified by data types, address type and address value:
 * Address type (declaration) identifies service type. I.e. local service, TCP, file, etc (see section [addressing](#addresing) above).  
 * Address value depends on exact service. For local service it is `String` address, for file it is file path, for TCP it is host + port, etc.  
 
-Each service satisfies `JuncService` interface which is declared in `module herd.junc.api`.  
+New service may be created using
+```Ceylon
+JuncTrack.registerService<From, To, Address>(Address address) given Address satisfies JuncAddress
+```
+method.
 
-New service may be created using `JuncTrack.registerService<From, To, Address>(Address address) given Address satisfies JuncAddress` method.
+Method has following type parameters:  
+* `From` type of data will be send from service to client.  
+* `To` type of data will be send from client to service.  
+* `Address` identifies service type and type of address used to connect to service.  
+
+> `From` and `To` types may not be any but exact service type may requires some type restrictions.
+  For example, file service may restrict `From` and `To` types to `Byte[]` of something similar.
+  If service is registered or connected with unapropriate types the error is returned.
+
+`registerService` method takes only one argument - exact value of `Address` the service has to listen to.  
+
 
 
 
