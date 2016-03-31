@@ -9,7 +9,7 @@ shared formal Promise<Object> start(JuncTrack track, Junc junc);
 ```
 The method takes:
 * `JuncTrack` argument which is internally created station track, but you can instantiate more tracks using `Junc.newTrack()` method, see [managing tracks](#managing-tracks).  
-* `Junc` argument which allows to interact with _Junc_, create some general objects and get some lifecycle values.  
+* `Junc` argument which allows to interact with _Junc_ itself, create some general objects and get some lifecycle values.  
 
 `Start` method has to return `promise` resolved with some `Object` (doesn't matter exact value of) if _station_
 is successfully started or rejected if starting is failed.  
@@ -23,14 +23,27 @@ Well, _station_ is ready and it may:
 But before going to services and connections let's look addressing approach adopted by _Junc_.
 
 
-### Address
+### Addressing
 
+One of the _Junc_ idea is to interact with any service (local, TCP, http, file or other) using only one aprroach.
+This approach is based on emitter-publisher pattern. At the same time connecting to specific service requires some specific parameters. For example, _TCP_ requires host, port and optionally SSL/TSL data, _file_ requires path, etc...
+Within _Junc_ the exact service to be connected is defined by type of address declaration and each declaration defines all required parameters. Each address declaration has to be extended from `JuncAddress` declared in `module herd.junc.api`.  
+
+_Junc_ core defines only one address type - `ServiceAddress` and therefore only one type of service called here local service. This service acts like event bus or actors and allows _point-to-many_ connections works within current _Junc_ launching.  
+
+In order to implement other service types (TCP, file etc) [connectors](#connector) and [workshops](#workshop) may be used.
 
 
 ### Service
 
 
 ### Connecting to service
+
+
+### Messages
+
+
+### Eventing approach 
 
 
 ### Managing tracks
