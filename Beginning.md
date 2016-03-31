@@ -8,7 +8,7 @@ First of all, one or more _stations_, which are _Junc_ work units, have to be im
 shared formal Promise<Object> start(JuncTrack track, Junc junc);
 ```
 The method takes:
-* `JuncTrack` argument which is internally created station track, but you can instantiate more tracks using `Junc.newTrack()` method, see [managing tracks](#managing-tracks).  
+* `JuncTrack` argument which is internally created station track, but you can instantiate more tracks using `Junc.newTrack()` method, see also [[scalability|Scalability]] page.  
 * `Junc` argument which allows to interact with _Junc_ itself, create some general objects and get some lifecycle values.  
 
 `Start` method has to return `Promise` resolved with some `Object` (doesn't matter exact value of) if _station_
@@ -19,8 +19,8 @@ The `start` method is called internally by _Junc_ when station is [deploying](#d
 Well, _station_ is ready and it may:  
 - [register services](#services)
 - [connecting to services](#connecting-to-service)
-- [register connectors](#connectors)
-- [register workshops](#workshops)
+- [[register connectors|Extensions#connectors]]
+- [register workshops|Extensions#workshops]]
 
 But before going to services and connections let's look addressing approach adopted by _Junc_.
 
@@ -33,7 +33,7 @@ Within _Junc_ the exact service to be connected is defined by type of address de
 
 _Junc_ core defines only one address type - `ServiceAddress` and therefore only one type of service, called here _local service_. This service acts with similar aims as event bus or actors and allows _point-to-point_ connections which work within current _Junc_ launching.  
 
-In order to implement other service types (TCP, file, etc) [connectors](#connectors) and [workshops](#workshops) may be used.
+In order to implement other service types (TCP, file, etc) [[connectors|Extensions#connectors]] and [[workshops|Extensions#workshops]] may be used.
 
 
 ### Services
@@ -85,7 +85,7 @@ Since close handler is presented the question may be raised - 'may service be cl
 * Calling `JuncService.close()` method.
 * _Track_ the service is registered on is closed.
 * _Station_ owns the service is undeployed.
-* _Workshop_ which has created the service is closed (see section [Workshops](#workshops) below).
+* _Workshop_ which has created the service is closed (see [[workshops|Extensions#workshops]] for more details).
 * _Junc_ is stopped.
 
 And the last question in this section - 'is it possible to register several `connected`, `error` or `close` handlers'? - Yes, it is.  
@@ -120,7 +120,7 @@ Both service and client use `JuncSocket` to communicate to each other. The socke
 
 As was mentioned above _Junc_ core provides only one service type, which called _local_ and may be registered and connected using `ServiceAddress`. At the same time local services don't have any restrictions on send/receive data types.  
 
-> In order to implement another service type see sections [connectors](#connectors) and [workshops](#workshops) below.  
+> In order to implement another service type see [[extensions|Extensions]].  
 
 
 ### Example
@@ -166,27 +166,15 @@ The function takes a one argument of `JuncOptions` type which provides general _
 
 ### Deploying stations
 
-Stations make _Junc_ be configurable. You deploy only that stations you really need. Station may be deployed by two ways:
-* Calling `Railway.deployStation()` method of `Railway` object returned by `startJuncCore` function, see section [Starting Junc](#starting-junc) above.
-* Calling `Junc.deployStation()` method of `Junc` object provided to `Station.start()` of another deployed station.
+Stations make _Junc_ be configurable. You deploy only that stations you really need.  
+Station may be deployed by two ways:
+* Calling `Railway.deployStation()` method of `Railway` object which is returned by `startJuncCore` function, see section [Starting Junc](#starting-junc) above.
+* Calling `Junc.deployStation()` method of `Junc` object  which is provided to `Station.start()` of another deployed station.
 
+***
 
-### Messages
-
-
-### Eventing approach 
-
-
-### Scalability
-
-
-### Managing tracks
-
-
-### Connectors
-
-
-### Workshops
-
-
-
+Begginning tour is completed here but you might continue with:  
+* [[Advanced communication]].  
+* [[Scalability]].  
+* [[Extensions]].  
+* [[Available stations|Stations]].
