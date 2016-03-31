@@ -5,6 +5,7 @@
 * [[Advanced communication]]  
 * [[Scalability]]  
 * [[Extensions]]  
+* [[Monitoring]]  
 * [[General Junc options]]  
 
 [[Available stations|Stations]]  
