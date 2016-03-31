@@ -43,8 +43,8 @@ shared class EchoStation() {
           .compose (
               (JuncService<String, String> service) {
                  service.onConnected(onEchoService(track));
-                 return track.connect<Nothing, StringMessage, ServiceAddress>(address)
-                    .onComplete(onEchoClient(track));
+                 return track.connect<Nothing, StringMessage, ServiceAddress>
+                    (address).onComplete(onEchoClient(track));
               }
           );
       }
