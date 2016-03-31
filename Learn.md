@@ -38,7 +38,13 @@ In order to implement other service types (TCP, file, etc) [connectors](#connect
 
 ### Services
 
-Service may be described as unit which do some job by requesting and provides response on results.
+Service may be described as unit which do some job once requested and provides response on results.
+Service is identified by data types, address type and address value:  
+* data types are types service receives and sends, these types may depend on address type  
+* address type identifies service type, i.e. local service, TCP, file, etc (see section [addressing](#addresing) above)  
+* address value depends on exact service, for local service it is `String` address, for file it is file path, for TCP it is host + port, etc  
+
+Each service satisfies `JuncService` interface which is declared in `module herd.junc.api`.  
 
 
 ### Connecting to service
