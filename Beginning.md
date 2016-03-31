@@ -157,7 +157,7 @@ shared class EchoStation() {
 
 ```
 
-> Of course, it is not required to connect to registered service from the same station or track. Any station and track may do this.
+> Of course, it is not required to connect to registered service from the same station or track. Any station/track may do this.
 
 This is workable station but it still need to be deployed on _Junc_. See section [Deploying stations](#deploying-stations) below in order to learn how. But before going to the doplyement we will learn how to start the _Junc_.
 
