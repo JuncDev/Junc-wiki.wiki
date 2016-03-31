@@ -55,7 +55,7 @@ This method has following type parameters:
 * `To` type of data will be send from client to service.  
 * `Address` identifies service type and type of address used to connect to service.  
 
-> `From` and `To` types may not be any but exact service type may requires some type restrictions.
+> `From` and `To` types may not be any but exact service type may put some type restrictions.
   For example, file service may restrict `From` and `To` types to `Byte[]` of something similar.
   If service is registered or connected with unapropriate types the error is returned.
 
