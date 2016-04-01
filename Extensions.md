@@ -11,7 +11,7 @@ Steps to setup new connector:
 2. Implement `Connector` interface declared in `herd.junc.api`.
 3. Push implemented connector to `JuncTrack.registerConnector` method.
 
-`Connector` has just a one method `connect`, which is called by _Junc_ when new connection is requested.
+`Connector` interface has just a one method `connect`, which is called by _Junc_ when new connection is requested.
 
 
 
