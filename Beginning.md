@@ -186,7 +186,7 @@ This is workable station but it still need to be deployed on _Junc_. See section
 
 ### Starting _Junc_ 
 
-Everything we have learnt above were about `herd.junc.api` module. But this module contains just _Junc_ API and is sufficient for stations coding. The _Junc_ core which manages stations and all elements they operates with is contaned in module `herd.junc.core`. This module provides `startJuncCore` function to start the _Junc_.  
+Everything we have learnt above were about `herd.junc.api` module. But this module contains just _Junc_ API and is sufficient for stations coding. The _Junc_ core which manages stations and all elements they operates with is contained in module `herd.junc.core`. This module provides `startJuncCore` function to start the _Junc_.  
 The function takes a one argument of `JuncOptions` type which provides general _Junc_ options (see [[General Junc options]] for details) and returns `Promise` resolved with `Railway` object. This object allows to deploy stations, adding log and metric writers (see [[Monitoring]]) and stopping the _Junc_.
 
 
