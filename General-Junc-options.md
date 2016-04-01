@@ -7,7 +7,7 @@ Let's look the options in details:
 * `logPriority` is priority the logging utilizes.
   See [[monitoring|Monitoring]] page for details about logging.
 * `coreFactor` is factor applied to number of system cores (processors) to calculate maximum allowed number of threads.
-  For example, if coreFactor = 2 and total number of system cores is 4 than _Junc_ uses not more than 8 threads.
+  For example, if `coreFactor` = 2 and total number of system cores is 4 than _Junc_ uses not more than 8 threads.
   Actual number of used threads may be less if load level is low.
   See [[scalability|Scalability]] page for details about threads management.
 * `optimizationPeriodInCycles` is period in event loop cycles used to perform _tracks_ optimization. This means the _Junc_ optimizes or redistributes tracks over threads each `optimizationPeriodInCycles` event loop cycle.
