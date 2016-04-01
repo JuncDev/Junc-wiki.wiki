@@ -50,7 +50,7 @@ shared class EchoStation() satisfies Station {
    // station start method
    shared actual Promise<Object> start(JuncTrack track, Junc junc) {
      // register echo service which receives messages
-     return track.registerService<Nothing, StringMessage, ServiceAddress>(address)
+     return track.registerService<Nothing, StringMessage, ServiceAddress>(echoAddress)
          .compose (
              // service registration handler
              (JuncService<String, String> service) {
@@ -59,7 +59,7 @@ shared class EchoStation() satisfies Station {
                 service.onConnected(onEchoService(track));
                 // connect to echo service
                 return track.connect<Nothing, StringMessage, ServiceAddress>
-                  (address).onComplete(onEchoClient(track));
+                  (echoAddress).onComplete(onEchoClient(track));
              }
          );
      }
@@ -77,3 +77,79 @@ Both ways - exchanging data via pure socket or using message are similar but hav
 
 
 ### Eventing
+
+It may be recommended to read also Gavin King [[post|http://ceylon-lang.org/blog/2015/04/19/observable/]] this approach is impressed from.
+
+The main _eventing_ idea is to use cute way to subsribe on particular event we are interested in.  
+
+As example let's look on _Junc_ events. _Junc_ sends these events to every created track. So, anybody may subscribe to. The events include [[service|Beginning#services]], [[connector|Extensions#connectors]] and [[workshop|Extensions#workshops]] adding and closing events.
+
+The _JuncEvent_ is declared as follow:
+
+```Ceylon
+shared abstract class JuncEvent()
+  of ServiceAddedEvent<Nothing, Nothing>|ServiceClosedEvent<Nothing, Nothing>
+  |ConnectorAddedEvent<Nothing, Nothing, Nothing>|ConnectorRemovedEvent<Nothing, Nothing, Nothing>
+  |WorkshopAddedEvent<Nothing, Nothing, Nothing>|WorkshopRemovedEvent<Nothing, Nothing, Nothing>
+{}
+```
+
+We may receive any of the above events listening `JuncTrack.juncEvents`. Consider now if we are interested in service added event of specific type. Say, we interested in `ServiceAddedEvent<String, String>` to be notified when `JuncService<String, String>` is registered. That's possible by adding listener of corresponding type:  
+```Ceylon
+track.juncEvents.onData((ServiceAddedEvent<String, String> event) => ...);
+```  
+Powerful, isn't it!
+
+Now we can rewrite example from [[beginning tour|Beginning#example] to listen service added event and then connect to:
+
+```Ceylon
+
+shared class EchoStation() satisfies Station {
+
+    // address implementing echo service has to listen to
+    ServiceAddress echoAddress = ServiceAddress("echo service");
+
+    // handler - echo service connected
+    void onEchoService(JuncSocket<String, String> socket) {
+        // listen data emission and resend it back
+        socket.onData((String data) => socket.publish(data));
+    }
+
+    // handler - echo client connection established
+    void onEchoClient(JuncSocket<String, String> socket) {
+        String hello = "Hello!";
+        // listen data emission - it must be the same as sent 'hello'
+        socket.onData (
+            (String data) => print("sent '``hello``' and received '``data``'")
+        );
+        // send data to service
+        socket.publish(hello);
+    }
+   
+    // listener of service added event
+    void onEchoServiceRegistered(JuncTrack track)(ServiceAddedEvent<String, String> event) {
+        if (is ServiceAddress address = event.service.address) {
+           track.connect<String, String, ServiceAddress>(address)
+              .onComplete(onEchoClient);            
+        }
+    }
+
+    // station start method
+    shared actual Promise<Object> start(JuncTrack track, Junc junc) {
+       // register echo service
+       track.juncEvents.onData(onEchoServiceRegistered(track));
+       return track.registerService<String, String, ServiceAddress>(echoAddress)
+         .onComplete (
+             // service registration handler
+             (JuncService<String, String> service) {
+                // service has been registered - listen connection
+                service.onConnected(onEchoService);
+              }
+         );
+    }
+}
+
+```
+
+
+
