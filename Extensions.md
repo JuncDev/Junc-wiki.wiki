@@ -32,7 +32,9 @@ Steps to setup new workshop:
 
 > Workshop example may be found in [[junc.net|https://github.com/JuncDev/junc.net]].
 
-That may be a lack of discussion how to implement connectors and workshops. But it is very specific for each given case. if you are interested in, please look source code of [[junc.file|https://github.com/JuncDev/junc.file]]
+***
+
+It may be a lack of guide and example of the connector and workshop implementation. But it is very specific for each particular case. if you are interested in, please look source code of [[junc.file|https://github.com/JuncDev/junc.file]]
 or [[junc.net|https://github.com/JuncDev/junc.net]].
 
 Our learning is almost completed here. The rest subjects of [[monitoring|Monitoring]] and [[timers|Timers]] are utilities which fill _Junc_ with some completeness.
