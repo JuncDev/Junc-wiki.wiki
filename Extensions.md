@@ -4,15 +4,15 @@ One of the ways to extend the _Junc_ is implementing different services which we
 
 ### Connectors
 
-Connector is intended to establish connections to some service outside _Junc_ and to provide a way to work with. The service connector deals with may be, for example, a file or TCP client.  
+Connector is intended to establish and maintain connections to some service outside _Junc_. The service connector deals with may be, for example, a file or TCP client.  
 
 Steps to setup new connector:  
 1. Declare address which the connector uses and which identifies the connector type. Note: the address has to extends `JuncAddress`.  
 2. Implement `Connector` interface declared in `herd.junc.api`.  
-3. Provide a way to interact with service in asynchronous manner.  
+3. Provide a way to interact with outside service in asynchronous manner.  
 4. Push implemented connector to `JuncTrack.registerConnector` method.  
 
-`Connector` interface has just a one method `connect`, which is called by _Junc_ when new connection with address type supported by the given connector is requested. Connector is responsible to treat all requests from client and redirect them to the service it represents.
+`Connector` interface has just a one method `connect`, which is called internally by _Junc_ when new connection with address type supported by the given connector is requested. Connector is responsible to treat and maintain all requests from client and to redirect them to the service it represents.
 
 >Connector examples may be found in [[junc.file|https://github.com/JuncDev/junc.file]]
 or [[junc.net|https://github.com/JuncDev/junc.net]].
