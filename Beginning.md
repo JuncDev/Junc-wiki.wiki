@@ -155,7 +155,7 @@ shared class EchoStation() satisfies Station {
         String hello = "Hello!";
         // listen data emission - it must be the same as sent 'hello'
         socket.onData (
-            (String data) => print("sent ``hello`` and received ``data``")
+            (String data) => print("sent '``hello``' and received '``data``'")
         );
         // send data to service
         socket.publish(hello);
