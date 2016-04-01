@@ -221,8 +221,10 @@ shared void run() {
 
 ### Tracks
 
-At the end of beginning tour let's say a couple words about tracks. Tracks are like circulatory system of the _Junc_ and every function is always called on some specific track. Moreover it is guaranteed that everything registered or created on some track works on that and only that track, i.e. all subsequent functions are called on that track.
-For example, if service is registered on some track all corresponding functions of connections, sockets, listeners etc are called on that track. The same is true for client sockets.  
+At the end of beginning tour let's say a couple words about tracks. Reading above tour you might ask yourself why service is registered on track and connections are established via track also. Hope this section gives an answer.
+
+Tracks are like circulatory system of the _Junc_ and every function is always called on some specific track. Moreover it is guaranteed that everything registered or created on some track works on that and only that track, i.e. all subsequent functions are called on that track.
+For example, if service is registered on some track all corresponding handlers of connections, sockets, listeners etc are called on that track. The same is true for client sockets.  
 
 Such system solves racing and synchronization issues and allows to optimize a number of executed threads. Simply, if all you do works on a one track you may forget about synchronization. At the same time exchanging data with `JuncSocket` allows to interact with service worked on another track in effective asynchronous way.  
 
