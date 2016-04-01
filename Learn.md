@@ -1,5 +1,6 @@
 
-_Junc_ is simple - fun to learn it:
+_Junc_ is simple - fun to learn it:  
+
 1. [[Terminology]].  
 2. [[Beginning]].  
 3. [[Advanced communication]].  
