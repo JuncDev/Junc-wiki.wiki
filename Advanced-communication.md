@@ -67,6 +67,8 @@ shared class EchoStation() satisfies Station {
 
 ```
 
+> See in [[Beginning tour|Beginning#deploying-stations]] how to start this.
+
 Both ways - exchanging data via pure socket or using message are similar but have some difference:  
 * Pure socket may have any number of handlers while message has only one handler.  
 * When socket received data the reason it comes is not so obvious while message is replied on well-known request.  
