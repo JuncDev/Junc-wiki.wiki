@@ -234,7 +234,7 @@ Now, I have to say - please, don't block a track! This may be common bottleneck 
 
 > Note: track is not the same as thread! Several tracks may work on the same thread and tracks may be redistributed over executed threads at any time in order to reach optimal load level.  
 
-More details about tracks management see in [[Scalability]] page.  
+More details about tracks management see in [[scalability|Scalability]] page.  
 
 
 ***
