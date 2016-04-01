@@ -20,9 +20,10 @@ The method takes:
 * `Junc` argument which allows to interact with _Junc_ itself, create some general objects and get some lifecycle values.  
 
 `Start` method has to return `Promise` resolved with some `Object` (doesn't matter exact value of) if _station_
-is successfully started or rejected if starting is failed.  
+is successfully started or rejected if starting is failed. Note: `Promise` may be instantiated using `JuncTrack.context.deferredPromise()` method.  
 
 > The `start` method is called internally by _Junc_ when station is [deploying](#deploying-stations).  
+
 
 Well, _station_ is ready and it may:  
 * [Register services](#services).
