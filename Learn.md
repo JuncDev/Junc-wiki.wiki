@@ -4,7 +4,7 @@ _Junc_ consists of two main modules:
 
 ***
 
-Look following topics to learn the _Junc_:
+_Junc_ is simple - fun to learn it:
 * [[Terminology]]  
 * [[Beginning]]  
 * [[Advanced communication]]  
