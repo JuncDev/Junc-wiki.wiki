@@ -229,7 +229,7 @@ At the same time, please, don't block a track! This may be common bottleneck of 
 
 "- But if I need to block?" Right question. Look on `JuncTrack.executeBlocked()` method which uses separated thread pool to execute blocking code.
 
-> Note: track is not the same as thread! Several tracks may work on the same thread and tracks may be redistributed by the threads at any time in order to reach optimal load level.  
+> Note: track is not the same as thread! Several tracks may work on the same thread and tracks may be redistributed over executed threads at any time in order to reach optimal load level.  
 
 More details about tracks see in [[Scalability]] page.  
 
