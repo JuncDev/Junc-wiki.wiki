@@ -99,7 +99,7 @@ shared abstract class JuncEvent()
 {}
 ```
 
-We may receive any of the above events listening `JuncTrack.juncEvents`. Consider now if we are interested in service added event of specific type. Say, we interested in `ServiceAddedEvent<String, String>` to be notified when `JuncService<String, String>` is registered. That's possible by adding listener of corresponding type:  
+We may receive any of the above events listening `JuncTrack.juncEvents`. Consider now we are interested in service added event of specific type. Say, we interested in `ServiceAddedEvent<String, String>` to be notified when `JuncService<String, String>` is registered. That's possible by adding listener of corresponding type:  
 ```Ceylon
 track.juncEvents.onData((ServiceAddedEvent<String, String> event) => ...);
 ```  
