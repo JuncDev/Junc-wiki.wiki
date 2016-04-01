@@ -8,9 +8,9 @@ Connector is intended to establish connections to some service outside _Junc_ an
 
 Steps to setup new connector:  
 1. Declare address which the connector uses and which identifies the connector type. Note: the address has to extends `JuncAddress`.  
-2. Implement `Connector` interface declared in `herd.junc.api`.
-3. Provide a way to interact with service in asynchronous manner.
-4. Push implemented connector to `JuncTrack.registerConnector` method.
+2. Implement `Connector` interface declared in `herd.junc.api`.  
+3. Provide a way to interact with service in asynchronous manner.  
+4. Push implemented connector to `JuncTrack.registerConnector` method.  
 
 `Connector` interface has just a one method `connect`, which is called by _Junc_ when new connection with address type supported by the given connector is requested. Connector is responsible to treat all requests from client and redirect them to the service it represents.
 
