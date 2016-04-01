@@ -20,6 +20,9 @@ or [[junc.net|https://github.com/JuncDev/junc.net]].
 
 ### Workshops
 
+Workshop is some kind of service factory intended to create new service of particular type (read `JuncAdress` subtype and given send/receive data types). This factory is called internally by _Junc_ when service registration is requested with parameters the workshop supports.
+
+
 
 
 >Workshop example may be found in [[junc.net|https://github.com/JuncDev/junc.net]].
