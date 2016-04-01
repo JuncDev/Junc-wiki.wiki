@@ -30,7 +30,9 @@ shared class EchoStation() satisfies Station {
    }
 
    // echo client handler
-   void onEchoClient(JuncTrack track)(JuncSocket<Nothing, StringMessage> socket) {
+   void onEchoClient(JuncTrack track)
+       (JuncSocket<Nothing, StringMessage> socket)
+   {
        String hello = "Hello!";
        // send data to service
        socket.publish (
@@ -50,8 +52,8 @@ shared class EchoStation() satisfies Station {
    // station start method
    shared actual Promise<Object> start(JuncTrack track, Junc junc) {
      // register echo service which receives messages
-     return track.registerService<Nothing, StringMessage, ServiceAddress>(echoAddress)
-         .compose (
+     return track.registerService<Nothing, StringMessage, ServiceAddress>
+         (echoAddress).compose (
              // service registration handler
              (JuncService<String, String> service) {
                 // service has been successfuly registered!
