@@ -84,7 +84,7 @@ It may be recommended to read also Gavin King [[post|http://ceylon-lang.org/blog
 
 The main _eventing_ idea is to use cute way to subsribe on particular event we are interested in.  
 
-As example let's look on _Junc_ events. _Junc_ sends these events to every created track. So, anybody may subscribe to. The events include [[service|Beginning#services]], [[connector|Extensions#connectors]] and [[workshop|Extensions#workshops]] adding and closing events.
+As example let's look on _Junc_ events. _Junc_ sends these events to every created track. So, anybody may subscribe to. The events include [[service|Beginning#services]], [[connector|Extensions#connectors]] and [[workshop|Extensions#workshops]] adding and closing.
 
 The _JuncEvent_ is declared as follow:
 
@@ -157,6 +157,8 @@ shared class EchoStation() satisfies Station {
 }
 
 ```
+
+With this approach particular event system may be developed and used in type-safe, powerful and cute way.
 
 
 
