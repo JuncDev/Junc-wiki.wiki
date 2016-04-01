@@ -6,7 +6,7 @@ Clear, simple and extensible asynchronous platrom written in [[Ceylon|http://cey
 
 * Non-blocking and asynchronous.
 * Multithread with automatic thread management by load level.
-* Configurable and extensible using components which are called _stations_ and are _Junc_ work units.
+* Configurable and extensible with components which are called _stations_ and are _Junc_ work units.
 * Event driven with point-to-point connections or request - response pattern.
 * Runtime scalability using _services_ which listen connections to and are responsible for request processing.
 * Interaction with any services (local, TCP, file, http, etc) using common unified approach.
