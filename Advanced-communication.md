@@ -105,7 +105,7 @@ track.juncEvents.onData((ServiceAddedEvent<String, String> event) => ...);
 ```  
 Powerful, isn't it!
 
-Now we can rewrite example from [[beginning tour|Beginning#example] to listen service added event and then connect to:
+Now we can rewrite example from [[beginning tour|Beginning#example]] to listen service added event and then connect to:
 
 ```Ceylon
 
