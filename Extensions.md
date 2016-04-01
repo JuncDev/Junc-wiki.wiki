@@ -20,9 +20,7 @@ or [[junc.net|https://github.com/JuncDev/junc.net]].
 
 ### Workshops
 
-Workshop is service factory and maintainer responsible for:  
-* Creating new service of particular type (read `JuncAddress` subtype and given send/receive data types).
-* Maintaining created services and providing they workability.
+Workshop is service factory and maintainer responsible for creating and maintaining services of particular type (read `JuncAddress` subtype and given send/receive data types).
 
 Steps to setup new workshop:  
 1. Declare address which the workshop services use and which identifies services type. Note: the address has to extends `JuncAddress`.  
