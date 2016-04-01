@@ -43,7 +43,7 @@ Within _Junc_ the exact service to be connected is defined by type of address de
 
 _Junc_ core defines only one address type - `ServiceAddress` and therefore only one type of service, called here _local service_. This service acts with similar aims as event bus or actors and allows _point-to-point_ connections which work within current _Junc_ launching.  
 
-In order to implement other service types (TCP, file, etc) [[connectors|Extensions#connectors]] and [[workshops|Extensions#workshops]] may be used.
+> In order to implement other service types (TCP, file, etc) [[connectors|Extensions#connectors]] and [[workshops|Extensions#workshops]] may be used.
 
 
 ### Services
