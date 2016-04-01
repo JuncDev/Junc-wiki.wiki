@@ -121,7 +121,7 @@ Connection method returns `Promise` resolved with `JuncSocket` which may be used
 ### JuncSocket
 
 Both service and client use `JuncSocket` to communicate to each other. The socket provides:  
-* Data publishing with `publish`, error publishing with `error` and closing with `close`.  
+* Data publishing with `publish`, error publishing with `error` and closing with `close` methods.  
 * Corresponding subscriptions `onData`, `onError` and `onClose` to recipient publishing.  
 
 
