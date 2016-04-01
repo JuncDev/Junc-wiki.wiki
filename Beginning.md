@@ -223,7 +223,7 @@ shared void run() {
 At the end of beginning tour let's say a couple words about tracks. Tracks are like circulatory system of the _Junc_ and every function is always called on some specific track. Moreover it is guaranteed that everything registered or created on some track works on that and only that track, i.e. all subsequent functions are called on that track.
 For example, if service is registered on some track all corresponding functions of connections, sockets, listeners etc are called on that track. The same is true for client sockets.  
 
-Such system solves racing and synchronization issues. Simply, if all you do works on a one track you may forget about synchronization. At the same time exchanging data with `JuncSocket` allows to interact with service worked on another track in effective asynchronous way.  
+Such system solves racing and synchronization issues and allows to optimize a number of executed threads. Simply, if all you do works on a one track you may forget about synchronization. At the same time exchanging data with `JuncSocket` allows to interact with service worked on another track in effective asynchronous way.  
 
 At the same time, please, don't block a track! This may be common bottleneck of every asynchronous frameworks / libraries. And this well applied to the _Junc_ also. Blocking means that some code takes a lot of time to compute and everything waits until it completes. This leads to losing 'asynchronousity'. So, repeat again, don't block!
 
