@@ -1,6 +1,13 @@
 
 > See [[Terminology]] which describes some terms used here.
 
+
+### _Junc_ structure
+_Junc_ consists of two main modules:
+* `herd.juc.api` aimed to write _Junc_ components. This module contains interfaces and data classes used in interaction between _Junc_ components. Source code is available [[here|https://github.com/JuncDev/junc.api]].
+* `herd.junc.core` aimed to launch _Junc_ applications. The module contains a lot of unshared items and just a few shared ones. Look on [[source code|https://github.com/JuncDev/junc.core]] also!  
+
+
 ### Stations
 
 First of all, one or more _stations_, which are _Junc_ work units, have to be implemented. `Station` interface is declared in `module herd.junc.api` and contains only one method:
