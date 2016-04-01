@@ -90,9 +90,12 @@ The _JuncEvent_ is declared as follow:
 
 ```Ceylon
 shared abstract class JuncEvent()
-  of ServiceAddedEvent<Nothing, Nothing>|ServiceClosedEvent<Nothing, Nothing>
-  |ConnectorAddedEvent<Nothing, Nothing, Nothing>|ConnectorRemovedEvent<Nothing, Nothing, Nothing>
-  |WorkshopAddedEvent<Nothing, Nothing, Nothing>|WorkshopRemovedEvent<Nothing, Nothing, Nothing>
+  of ServiceAddedEvent<Nothing, Nothing>
+  |ServiceClosedEvent<Nothing, Nothing>
+  |ConnectorAddedEvent<Nothing, Nothing, Nothing>
+  |ConnectorRemovedEvent<Nothing, Nothing, Nothing>
+  |WorkshopAddedEvent<Nothing, Nothing, Nothing>
+  |WorkshopRemovedEvent<Nothing, Nothing, Nothing>
 {}
 ```
 
@@ -129,7 +132,9 @@ shared class EchoStation() satisfies Station {
     }
    
     // listener of service added event
-    void onEchoServiceRegistered(JuncTrack track)(ServiceAddedEvent<String, String> event) {
+    void onEchoServiceRegistered(JuncTrack track)
+           (ServiceAddedEvent<String, String> event)
+    {
         if (is ServiceAddress address = event.service.address) {
            track.connect<String, String, ServiceAddress>(address)
               .onComplete(onEchoClient);            
@@ -140,8 +145,8 @@ shared class EchoStation() satisfies Station {
     shared actual Promise<Object> start(JuncTrack track, Junc junc) {
        // register echo service
        track.juncEvents.onData(onEchoServiceRegistered(track));
-       return track.registerService<String, String, ServiceAddress>(echoAddress)
-         .onComplete (
+       return track.registerService<String, String, ServiceAddress>
+         (echoAddress).onComplete (
              // service registration handler
              (JuncService<String, String> service) {
                 // service has been registered - listen connection
