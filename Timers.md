@@ -31,5 +31,8 @@ timer.onClose (
 );
 // start the timer
 timer.start();
-```
+```  
 
+Time row approach is rather flexible and allows to implement a lot of time strategies. For example, cron style timer or other may be introduced.
+
+Well, what's next? You might play with _Junc_ or look through [[learning|Learn]] content. Also [[available stations|Stations]] page provides a list of _Junc_ components ready for usage.
