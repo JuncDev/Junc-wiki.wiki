@@ -39,7 +39,7 @@ shared class EchoStation() satisfies Station {
            hello, // message body or data
            // message reply handler - reseived message has to be equal to sent one
            (StringMessage data)
-              => print("'``hello``' message is replyied with '``data.body``'"),
+              => print("'``hello``' message is replied with '``data.body``'"),
            // message rejection handler
            (Throwable reason)
               => print("message is rejected with reason ``reason``")
