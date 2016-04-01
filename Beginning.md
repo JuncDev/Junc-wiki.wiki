@@ -22,7 +22,7 @@ The method takes:
 `Start` method has to return `Promise` resolved with some `Object` (doesn't matter exact value of) if _station_
 is successfully started or rejected if starting is failed.  
 
-The `start` method is called internally by _Junc_ when station is [deploying](#deploying-stations).  
+> The `start` method is called internally by _Junc_ when station is [deploying](#deploying-stations).  
 
 Well, _station_ is ready and it may:  
 - [register services](#services)
