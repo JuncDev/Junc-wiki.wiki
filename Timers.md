@@ -2,7 +2,7 @@
 
 Time management is one of the essential feature of any asynchronous platform. _Junc_ offers interesting and flexible approach for the timers.
 
-Instead of force to use periodic timers, _Junc_ introduces `TimeRow` which may be interpreted as stream of fire times and intending to control thte timer fires.  
+Instead of force to use periodic timers, _Junc_ introduces `TimeRow` which may be interpreted as stream of fire times and intended to control the timer fires.  
 
 Steps to create and use timers:  
 * Implement `TimeRow` interface available in module `herd.junc.api`.
