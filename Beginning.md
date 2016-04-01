@@ -91,7 +91,7 @@ All methods `onConnected`, `onError` and `onClose` return `Registration` object,
 
 > `Connected` handler may be registered using narrowing types of service. 
 
-Since close handler is presented the question may be raised - 'may service be closed outside'? The answer is yes, it may be. Here is list of cases when service is giong to be closed and `close` handlers are called:  
+Since close handler is presented the question may be raised - 'may service be closed outside'? The answer is yes, it may be. Here is list of cases when service is going to be closed and `close` handlers are called:  
 * Calling `JuncService.close()` method.
 * _Track_ the service is registered on is closed.
 * _Station_ owns the service is undeployed.
