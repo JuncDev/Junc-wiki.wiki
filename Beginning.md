@@ -225,9 +225,9 @@ For example, if service is registered on some track all corresponding functions 
 
 Such system solves racing and synchronization issues. Simply, if all you do works on a one track you may forget about synchronization. At the same time exchanging data with `JuncSocket` allows to interact with service worked on another track in effective asynchronous way.  
 
-At the same time, please, don't block track! This may be the common bottleneck of every asynchronous frameworks / libraries. And this well applied to the _Junc_ also. Blocking means that some code takes a lot of time to compute and everything waits until it completes. This leads to losing 'asynchronousity'. So, repeat again, don't block!
+At the same time, please, don't block a track! This may be common bottleneck of every asynchronous frameworks / libraries. And this well applied to the _Junc_ also. Blocking means that some code takes a lot of time to compute and everything waits until it completes. This leads to losing 'asynchronousity'. So, repeat again, don't block!
 
-"- But if I need to block?" Right question! Use `JuncTrack.executeBlocked()` method which uses separated thread pool to execute blocking code.
+"- But if I need to block?" Right question. Look on `JuncTrack.executeBlocked()` method which uses separated thread pool to execute blocking code.
 
 > Note: track is not the same as thread! Several tracks may work on the same thread and tracks may be redistributed by the threads at any time in order to reach optimal load level.  
 
