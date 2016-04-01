@@ -1,4 +1,4 @@
-> Before reading this page it is recommended to take a tour with [[Terminology]] and [[Beginning]].
+> Before reading this page it is recommended to take a tour with [[terminology|Terminology]] and [[beginning|Beginning]].
 
 Time management is one of the essential feature of any asynchronous platform. _Junc_ offers interesting and flexible approach for the timers.
 
