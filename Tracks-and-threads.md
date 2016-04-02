@@ -1,8 +1,5 @@
 > Before reading this page it is recommended to take a tour with [[terminology|Terminology]] and [[beginning|Beginning]].  
 
-What _Junc_ may offer in terms of scalability? Well, there is a combination of asyncronousity, track system, multithreading with flexible thread management system and services system.  
-But let's look everything step by step.
-
 ### Tracks
 
 First of all let's say a couple words about tracks. Reading [[beginning tour|Beginning]] you might ask yourself why service is registered on track and connections are established via track also. Hope this section gives an answer.
@@ -51,8 +48,8 @@ Well, thread load level has been computed, what's next? Next _Junc_ periodically
 2. Looks if some threads have low load level and if it is possible to move all tracks from such threads to other ones and stop low load thread.  
 3. Looks is some threads have high load level and starts new thread if number of currently executed thread is less than admitted number.  
 
-I hope everything is clear now with tracks and thread management. Let's see how we can use this in terms of scalability.
+***
 
-### Repeatable servicing
+I hope everything is clear now with tracks and thread management. That's time to learn how implement this in terms of [[scalability|Scalability]].
 
 
