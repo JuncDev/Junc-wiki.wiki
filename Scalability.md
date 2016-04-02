@@ -33,7 +33,7 @@ Ok, may I control the thread management? There are three parameters to do this:
 All three parameters are passed to _Junc_ when starting, see [[general Junc option|Junc application#general-junc-options]]).  
 
 The last parameter may be described with more details:  
-> Let **Pc** is given control percentage.  
+> Let **Pc** is a given control percentage.  
 > Let **Tf** is full event loop execution time.  
 > Let **Tj** is time during this event loop the _Junc_ performs its own calculations.  
 > Let **P = Pc * (Tf - Tj ) / Tj**.  
