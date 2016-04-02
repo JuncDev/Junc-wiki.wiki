@@ -50,8 +50,8 @@ Metric may be accessed or created by passing unique metric name to corresponding
 
 _Junc_ offers four types of metrics:  
 * `Gauge` represents some, possibly mutable, value. When gauge is avaluated it just return value it contains at avaluation time.  
-* `Counter`.
-* `Average`.
+* `Counter` measures some number, for example, number of opened files or number of connections etc.
+* `Average` average may be used to measure some value averaged within evaluaton period (see also next section).
 * `Meter`.
  
 
@@ -61,6 +61,50 @@ Metrics are evaluated and written periodically using period specified to _Junc_ 
 
 In order to write metrics `MetricWriter` has to be added using `Railaway.addMetricWriter()` method, see [[starting Junc|Junc application]] on `Railaway` interface.  
 
+`MetricWriter` declares only one method `MetricWriter.writeMetric()` which takes only a one argument with a set of all currently available metrics.  
+
+Example:
+
+Simple metric writer implementation - just prints all metrics.
+
+```Ceylon
+class MetricWriterImpl() satisfies MetricWriter {
+    shared actual void writeMetric(MetricSet metrics) {
+        print("\nMetric at timestamp ``system.milliseconds``");
+        print("GAUGES:");
+        for (gauge in metrics.gauges) {
+            print("``gauge.name`` = ``gauge.measure() else "<null>"``");
+        }
+        print("COUNTERS:");
+        for (counter in metrics.counters) {
+            print("``counter.name`` = ``counter.measure()``");
+        }
+        print("AVERAGES:");
+        for (average in metrics.averages) {
+            print("``average.name`` = ``formatFloat(average.measure(), 2, 2)``");
+        }
+        print("METERS:");
+        for (meter in metrics.meters) {
+            print("``meter.name`` = ``formatFloat(meter.measure(), 2, 2)``");
+        }
+        print("");
+    }	
+}
+```
+
+Once metric writer is implemented it may be set to do writing.  
+
+```Ceylon
+startJuncCore(
+    JuncOptions {
+        monitorPeriod = monitorPeriodSeconds;
+    }
+).onComplete (
+    railway.addMetricWriter( MetricWriterImpl() );
+);
+```
+
+In the above example metrics will be evaluated and written every _monitorPeriodSeconds_.  
 
 ##### Junc core metrics
 
