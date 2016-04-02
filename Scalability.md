@@ -27,7 +27,7 @@ Well, is it better than just fixed thread pool? In conventional servers with kno
 
 Ok, may I control the thread management? There are three parameters to do this:  
 * Maximum number of threads the _Junc_ may execute. The number is computed as _a given factor_ multiply by _number of available cores_. With possibly variable number of available cores.
-* Period in event loop cycles used to perform tracks optimization.  
+* Period in event loop cycles used to perform threads optimization.  
 * Control percentage. This is percent the control execution (or _Junc_ internal execution time) may take from full event loop execution time at middle load level. This parameter determines computed load level and may be used to control when _Junc_ takes decision that more threads are needed. Increasing `controlPercent` leads to increasing of calculated load level and therefore more threads may be run with the same actual load.  
 
 All three parameters are passed to _Junc_ when starting, see [[general Junc option|Junc application#general-junc-options]]).  
