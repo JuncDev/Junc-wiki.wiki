@@ -160,5 +160,7 @@ shared class EchoStation() satisfies Station {
 
 With this approach particular event system may be developed and used in type-safe, powerful and cute way.
 
+***
+
 That's all about advanced communications but you migth continue with [[scalability|Scalability]] and [[extensions|Extensions]] which describe other interesting capabilities of the _Junc_.
 
