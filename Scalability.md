@@ -41,6 +41,7 @@ The last parameter may be described with more details:
 > * if **P** is about 1 the load level is middle.  
 > * if **P** is less than 1 then load level is low.  
 > * if **P** is greater than 1 then load level is high.  
+
 > This is, basically, a way how _Junc_ estimates thread load level.  
 > Base on the computed load level _Junc_ takes a decision if new thread is needed or some tracks must be moved to another thread.  
 > Note: the real procedure is complicated than described. It uses avegraged data over a number of cycles, takes into acount sleepping time and other. But, basically, that closed to described one.  
