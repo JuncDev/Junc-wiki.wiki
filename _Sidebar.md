@@ -7,7 +7,6 @@
 - [[Extensions]]  
 - [[Monitoring]]  
 - [[Timers]]  
-- [[General Junc options]]  
 
 [[Available stations|Stations]]  
 [[Project structure]]  
