@@ -5,7 +5,7 @@
 ### _Junc_ structure
 _Junc_ consists of two main modules:
 * `herd.juc.api` aimed to write _Junc_ components. This module contains interfaces and data classes used in interaction between _Junc_ components. Source code is available [[here|https://github.com/JuncDev/junc.api]].
-* `herd.junc.core` aimed to launch _Junc_ applications. The module contains a lot of unshared items and just a few shared ones and all of them are related to _Junc_ starting. Look on [[source code|https://github.com/JuncDev/junc.core]] also!  
+* `herd.junc.core` aimed to launch _Junc_ applications. The module contains a lot of unshared items and just a few shared ones. With all of shared items are related to _Junc_ starting. Look on [[source code|https://github.com/JuncDev/junc.core]] also!  
 
 Let's learn how to use these modules and write _Junc_ applications.
 
