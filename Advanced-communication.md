@@ -69,7 +69,7 @@ shared class EchoStation() satisfies Station {
 
 ```
 
-> See in [[Beginning tour|Beginning#deploying-stations]] how to start this.
+> See [[deploying-stations|Junc-application#deploying-stations]] to learn how to start this.
 
 Both ways - exchanging data via pure socket or using message are similar but have some difference:  
 * Pure socket may have any number of handlers while message has only one handler.  
