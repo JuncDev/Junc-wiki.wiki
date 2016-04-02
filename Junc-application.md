@@ -22,7 +22,7 @@ Let's look the options in details:
 * `controlPercent` is percents the control execution (or _Junc_ internal execution time) may take from full event loop execution time at middle load level. This parameter may be used to control when _Junc_ takes decision that more threads are needed. Increasing `controlPercent` leads to increasing of calculated load level and therefore more threads may be run with the same actual load.  
 
 See [[monitoring|Monitoring]] for details about logging and monitoring.  
-See also [[scalability|Scalability]] for details about tracks and threads management.  
+See also [[tracks and threads|Tracks and threads]] for details about tracks and threads management.  
 
 
 ### Deploying stations
@@ -57,6 +57,7 @@ shared void run() {
 
 Now you know everything to start coding with _Junc_ but there are more _Junc_ features to learn about:  
 * [[Advanced communication]].  
+* [[Tracks and threads]].  
 * [[Scalability]].  
 * [[Extensions]].  
 * [[Monitoring]].  
