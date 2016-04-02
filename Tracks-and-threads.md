@@ -45,7 +45,7 @@ The first two parameters look like clear but the last parameter may be described
 Well, thread load level has been computed, what's next? Next _Junc_ periodically runs optimization cycle which:  
 1. Looks if it is possible to redistribute tracks over currently executed threads in order to get optimal load level.
    Optimal means close to middle for each thread.  
-2. Looks if some threads have low load level and if it is possible to move all tracks from such threads to other ones and stop low load thread.  
+2. Looks if some threads have low load level and if it is possible to move all tracks from such threads to other ones and stop low load threads.  
 3. Looks is some threads have high load level and starts new thread if number of currently executed thread is less than admitted number.  
 
 ***
