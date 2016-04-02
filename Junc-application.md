@@ -22,8 +22,8 @@ Let's look the options in details:
 * `controlPercent` is percents the control execution may take from full execution time at middle load level.
   This parameter may be used to control when _Junc_ takes decision that more threads are needed. Increasing `controlPercent` leads to increasing of calculated load level and therefore more threads may be run with the same actual load.  
 
-See [[monitoring|Monitoring]] page for details about logging and monitoring.  
-See also [[scalability|Scalability]] pages for details about tracks and threads management.  
+See [[monitoring|Monitoring]] for details about logging and monitoring.  
+See also [[scalability|Scalability]] for details about tracks and threads management.  
 
 
 ### Deploying stations
