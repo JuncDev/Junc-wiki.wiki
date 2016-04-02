@@ -30,7 +30,7 @@ Ok, may I control the thread management? There are three parameters to do this:
 * Period in event loop cycles used to perform threads optimization.  
 * Control percentage. This is percent the control execution (or _Junc_ internal execution time) may take from full event loop execution time at middle load level. This parameter determines computed load level and may be used to control when _Junc_ takes decision that more threads are needed. Basically, increasing `controlPercent` leads to computed load level growth and therefore more threads may be run with the same actual load.  
 
-All three parameters are passed to _Junc_ when starting, see [[general Junc option|Junc application#general-junc-options]]).  
+All three parameters are passed to _Junc_ when starting, see [[general Junc option|Junc application#general-junc-options]].  
 
 The last parameter may be described with more details:  
 > Let **Pc** is a given control percentage.  
