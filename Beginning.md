@@ -182,4 +182,4 @@ shared class EchoStation() satisfies Station {
 
 > Of course, it is not required to connect to registered service from the same station or track. Any station / track may do this.
 
-This is workable station but it still need to be deployed on _Junc_. You may learn this in [[junc application|Junc-application]] page.
+This is workable station but it still need to be deployed on _Junc_. You may learn this in [[Junc application]] page.
