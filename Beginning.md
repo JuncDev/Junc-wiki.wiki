@@ -25,10 +25,10 @@ is successfully started or rejected if starting is failed. Note: `Promise` may b
 
 
 Well, _station_ is ready and it may:  
-* [Register services](#services).
-* [Connecting to services](#connecting-to-service).
-* [[Register connectors|Extensions#connectors]].
-* [[Register workshops|Extensions#workshops]].
+* [register services](#services)  
+* [connecting to services](#connecting-to-service)  
+* [[register connectors|Extensions#connectors]]  
+* [[register workshops|Extensions#workshops]]  
 
 But before going to services and connections let's look addressing approach adopted by _Junc_.
 
