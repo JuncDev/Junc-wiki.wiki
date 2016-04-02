@@ -31,54 +31,53 @@ So, first socket in pair publishes to second one and emits values published to p
 
 `Emitter / Publisher` pair may be create using `Junc.messanger`.  
 Socket pair may be created using `Junc.socketPair`.  
- 
- 
+
+
 ##### Message.
  
 `Message` is a convinient way to exchange some data, reply on and organize some dialog.    
- 
- 
+
+
 ##### Service.
- 
+
 `JuncService` is an element which can be connected to with `JuncSocket` and asked to perform some pay load.  
- 
-Services are differ by data types and address.  Several services can be registered on the same address.
-In this case _Junc_ chooses specific service when connection is requested by number of actual connections.
 
- 
-##### JuncAddress.
+Services are differ by data types and address.  Several _local_ services can be registered on the same address.
+In this case _Junc_ chooses specific service when connection is requested by number of actual connections. This may not be true for every service type but depends on particular [workshop](#workshop).
 
-`JuncAddress` identifies specific service to connect to by:
-* Actual `type` defines type of service to connect to.
+
+##### Address.
+
+Address identifies specific service to connect to by:
+* Actual `type` of address value which defines type of service to connect to.
   For example, net or file.
-* Identification within actual type.
+* Identification within value.
   For example, `ServiceAddress` uses `String` name.
   Some net service may use host and port identification.
  
-`ServiceAddress` is used when registering or connecting to general _Junc_ service.  
+`ServiceAddress` is used when registering or connecting to local _Junc_ service.  
  
  
 ##### Connector.
  
-Connector is intended to establish connection with specific service (identified by data and address type).  
-To register new connector implement `Connector` interface and pass an instance to `JuncTrack.registerConnector()`.   
+Connector is intended to establish connection with specific remote or outside service (identified by data and address types). To register new connector implement `Connector` interface and pass an instance to `JuncTrack.registerConnector()`.   
  
-General _Junc_ connector which provides connection to services using `ServiceAddress` is registered internally
+Local _Junc_ connector which provides connection to services using `ServiceAddress` is registered internally
 at _Junc_ starting.
  
-> Generally, to connect to service is has to be registerd before using `JuncTrack.registerService()`.
- 
- 
+> To connect to local service is has to be registerd before using `JuncTrack.registerService()`.
+
+
 ##### Workshop.
  
-Workshop provides instantiation of specific services when required.  
+Workshop creates and maintains specific services.  
 To register new workshop implement `Workshop` interface and pass an instance to `JuncTrack.registerWorkshop()`.
  
-General _Junc_ workshop which provides creation of services connected using `ServiceAddress` is registered internally at _Junc_ starting.
- 
- > Once _workshop_ is registered services this workshop provides may be registered using `JuncTrack.registerService()`.
- 
- 
+Local _Junc_ workshop which maintains local services connected using `ServiceAddress` is registered internally at _Junc_ starting.
+
+> Once _workshop_ is registered services this workshop provides may be registered using `JuncTrack.registerService()`.
+
+
 ##### Station.
  
 Station is a component or _Junc_ work unit.   
