@@ -95,7 +95,7 @@ class MetricWriterImpl() satisfies MetricWriter {
 }
 ```
 
-At second, add implemented metric writer to use it to write metrics.  
+At second, add implemented metric writer to use it to write metrics and set monitoring period (period metrics are evaluated and written).  
 
 ```Ceylon
 startJuncCore(
@@ -107,12 +107,11 @@ startJuncCore(
 );
 ```
 
-In the above example metrics are evaluated and written every _monitorPeriodSeconds_.  
-
 And at third, get metrics and force them to put values:
 
 ```Ceylon
-// create or get Gauge of String with name 'my gauge' and store 'gauge value' as value
+// create or get Gauge of String with name 'my gauge'
+// and store 'gauge value' as value
 Gauger<String> myGauge = junc.monitor.gauge<String>("my gauge");
 myGauge.put("gauge value");
 
