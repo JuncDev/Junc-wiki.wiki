@@ -54,3 +54,12 @@ shared void run() {
     );
 }
 ```  
+
+
+Now you know everything to start coding with _Junc_ but there are more _Junc_ capabilities to learn about:  
+* [[Advanced communication]].  
+* [[Scalability]].  
+* [[Extensions]].  
+* [[Monitoring]].  
+* [[Timers]].  
+* [[Available stations|Stations]].
