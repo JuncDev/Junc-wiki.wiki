@@ -49,7 +49,7 @@ Metric may be accessed or created by passing unique metric name to corresponding
 ##### Metric types.  
 
 _Junc_ offers four types of metrics:  
-* `Gauge` represents some possibly mutable value. 
+* `Gauge` represents some, possibly mutable, value. When gauge is avaluated it just return value it contains at avaluation time.  
 * `Counter`.
 * `Average`.
 * `Meter`.
@@ -60,5 +60,8 @@ _Junc_ offers four types of metrics:
 Metrics are evaluated and written periodically using period specified to _Junc_ starting function (see [[general Junc options|Junc application#general-junc-options]]).
 
 In order to write metrics `MetricWriter` has to be added using `Railaway.addMetricWriter()` method, see [[starting Junc|Junc application]] on `Railaway` interface.  
+
+
+##### Junc core metrics
 
 
