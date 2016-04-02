@@ -54,18 +54,21 @@ _Junc_ offers four types of metrics:
 * `Average` measures some averaged or mean value. The averaging is performed within evaluaton period, see [next section](#metrics-evaluation-and-writing). This means the value is counted from one evaluation and up to next and then it is reseted to inital state. Such averaging is useful to see dynamic of some value with time.  
 * `Meter` measures a mean rate (per second) at which a set of events occur. This may be used to measure, for example, a number of bytes send via TCP socket per second or something like that.  
 
+> Metrics are evaluated internally by _Junc_ using given evaluation period.  
 
 ##### Metrics evaluation and writing.
 
 Metrics are evaluated and written periodically using period specified to _Junc_ starting function (see [[general Junc options|Junc application#general-junc-options]]).
 
+> Metrics evaluation period is specified in _seconds_.
+
 In order to write metrics `MetricWriter` has to be added using `Railaway.addMetricWriter()` method, see [[starting Junc|Junc application]] on `Railaway` interface.  
 
 `MetricWriter` declares only one method `MetricWriter.writeMetric()` which takes only a one argument with a set of all currently available metrics.  
 
-Example:
+##### Example:
 
-Simple metric writer implementation - just prints all metrics.
+At first, implement metric writer, here it just prints all metrics.
 
 ```Ceylon
 class MetricWriterImpl() satisfies MetricWriter {
@@ -92,7 +95,7 @@ class MetricWriterImpl() satisfies MetricWriter {
 }
 ```
 
-Once metric writer is implemented it may be set to do writing.  
+At second, add implemented metric writer to use it to write metrics.  
 
 ```Ceylon
 startJuncCore(
@@ -104,7 +107,28 @@ startJuncCore(
 );
 ```
 
-In the above example metrics will be evaluated and written every _monitorPeriodSeconds_.  
+In the above example metrics are evaluated and written every _monitorPeriodSeconds_.  
+
+And at third, get metrics and force them to put values:
+
+```Ceylon
+// create or get Gauge of String with name 'my gauge' and store 'gauge value' as value
+Gauger<String> myGauge = junc.monitor.gauge<String>("my gauge");
+myGauge.put("gauge value");
+
+// create or get Counter with name 'my counter' and increment it by a one
+Counter myCounter = junc.monitor.counter("my counter");
+counter.increment();
+
+// create or get Average with name 'my average' and add averaging sample of XXX.XXX
+Average myAverage = junc.monitor.average("my average");
+meAverage.sample(XXX.XXX);
+
+// create or get Meter with name 'my meter' and tick it with 1 event
+Meter myMeter = junc.monitor.meter("my meter");
+myMeter.tick();
+```
+
 
 ##### Junc core metrics
 
