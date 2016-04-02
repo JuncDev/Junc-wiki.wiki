@@ -23,7 +23,7 @@ Now, I have to say - please, don't block a track! This may be common bottleneck 
 _Junc_ utilizes flexible approach in thread management: the number of threads is vary depending on actual load level. 
 Periodically _Junc_ runs thread optimization, which redistributes tracks over executed threads in order to reach optimal load level, runs new threads if necessary and removes unused threads.  
 
-Well, is it better than just fixed thread pool? In conventional servers with known number of cores it must have no significant effect, since sleepped thread consumes a little resources. But in modern cloud system with variable number of available core _Junc_ approach may be usefull. 
+Well, is it better than just fixed thread pool? In conventional servers with known number of cores it must have no significant effect since sleepped thread consumes a little resources. But in modern cloud system with variable number of available cores _Junc_ approach may be usefull. 
 
 Ok, may I control the thread management? There are three parameters to do this (see also [[general Junc options|Junc application#general-junc-options]]):  
 * Maximum number of threads the _Junc_ may execute which is computed as a given factor * number of available cores. With possibly variable number of available cores.
