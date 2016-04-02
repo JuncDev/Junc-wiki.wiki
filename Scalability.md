@@ -20,7 +20,29 @@ Now, I have to say - please, don't block a track! This may be common bottleneck 
 
 ### Thread management
 
-_Junc_ utilizes flexible approach in thread management: the number of threads is vary depending on actual load level. Well, is it better than just fixed thread pool? In conventional servers with known number of cores it must have no significant effect, since sleepped thread consumes a little resources. But in modern cloud system with variable number of available core _Junc_ approach may be usefull.  
+_Junc_ utilizes flexible approach in thread management: the number of threads is vary depending on actual load level. 
+Periodically _Junc_ runs thread optimization, which redistributes tracks over executed threads in order to reach optimal load level, runs new threads if necessary and removes unused threads.  
 
-Periodically _Junc_ runs thread optimization, which redistributes tracks over executed threads in order to reach optimal load level, runs new threads if necessary and removes unused threads.
+Well, is it better than just fixed thread pool? In conventional servers with known number of cores it must have no significant effect, since sleepped thread consumes a little resources. But in modern cloud system with variable number of available core _Junc_ approach may be usefull. 
+
+Ok, may I control the thread management? There are three parameters to do this (see also [[general Junc options|Junc application#general-junc-options]]):  
+* Maximum number of threads the _Junc_ may execute which is computed as a given factor * number of available cores. With possibly variable number of available cores.
+* Period in event loop cycles used to perform tracks optimization.  
+* Control percentage. This is percent the control execution (or _Junc_ internal execution time) may take from full event loop execution time at middle load level. This parameter may be used to control when _Junc_ takes decision that more threads are needed. Increasing `controlPercent` leads to increasing of calculated load level and therefore more threads may be run with the same actual load.  
+
+> The last parameter may be described with more details.  
+> Let **Tf** is full event loop execution time.  
+> Let **Tj** is time during this event loop the _Junc_ performs its own calculations.  
+> Let **P = Tj / Tf * 100**.  
+> Let **Pc** is given control percentage (it is passed as [[general Junc option|Junc application#general-junc-options]]).  
+> Then:
+> * if **P** is significantly less than **Pc** then load level is low.
+> * if **P** is significantly higher than **Pc** then load level is high.
+> * Otherwise the load level is middle.
+> This is, basically, a way how _Junc_ estimates load level.
+
+I hope everything is clear now with tracks and thread management. Let's see how we can use this in terms of scalability.
+
+### Repeatable servicing
+
 
