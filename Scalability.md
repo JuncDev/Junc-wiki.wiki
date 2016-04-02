@@ -1,13 +1,15 @@
 > Before reading this page it is recommended to take a tour with [[terminology|Terminology]] and [[beginning|Beginning]].  
 
-What _Junc_ may offer in terms of scalability? Well, there is a combination of asyncronousity, track system, multithreading with flexible thread management system and service system. In the previous [[chapter|Tracks and threads]] we have learnt track and thread management system. Let's look how we may combine this with [[service system|Beginning#services]] in order to reach desired scalability.  
+What _Junc_ may offer in terms of scalability? Well, there is a combination of asyncronousity, track system, multithreading with flexible thread management and service system. In the previous [[chapter|Tracks and threads]] we have learnt track and thread management system. Let's look how we may combine this with [[service system|Beginning#services]] in order to reach desired scalability.  
 
+This combination is based on a _multiservice_ feature - allowing to register a number services with the same address.
 
-### Repeatable servicing
+> Strictly speaking _multiservices_ may not be supported everywhere but depends on [[service maintainer|Extensions#Workshops]] (workshop). At the same time every service maintainer implemented under [[JuncDev|https://github.com/JuncDev]] supports this feature, including _Junc_ [[local services|https://github.com/JuncDev/junc.core]] and [[TCP servers|https://github.com/JuncDev/junc.net]].  
 
-Don't know if this term is correct. It means here simple registration a number of services with the same address. Strictly speaking this may not be possible everywhere but depends on service [[maintainer|Extensions#Workshops]] (workshop). At the same time every service maintainer implemented under [[JuncDev|https://github.com/JuncDev]] supports this feature, including _Junc_ [[local services|https://github.com/JuncDev/junc.core]] and [[TCP servers|https://github.com/JuncDev/junc.net]].  
+Clients see _multiservice_ as usual service and each connection request is redirected only to a one service from the set. _Junc_ somehow selects only one service, generally, one with the minimum number of currently opened connections.
+Registering services form _multiservice_ set on different tracks leads to desired scalability. Looks like rather simple. But there are a number features and possibilities, let's look them with following _multiservicing_ algorithm:  
 
-When new connection is requested to such repeated services (registered with the same address), _Junc_ somehow selects only one of them, generally one with the minimum number of currently opened connections. So, if the services are registered on different tracks they may be executed on different threads which gives desired scalability level. Looks like rather simple. But there are a number features and possibilities, let's learn them.
+1. 
 
 
 
