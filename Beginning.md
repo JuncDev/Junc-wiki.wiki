@@ -10,7 +10,7 @@ This tour is about `herd.junc.api` module. For the `herd.junc.core` module see [
 
 ### Stations
 
-First of all, one or more _stations_, which are _Junc_ work units, have to be implemented. `Station` interface is declared in `module herd.junc.api` and contains only one method:
+Well, let's learn _Junc components and how to write _Junc_ application. First of all, one or more _stations_, which are _Junc_ work units, have to be implemented. `Station` interface is declared in `module herd.junc.api` and contains only one method:
 ```Ceylon
 shared formal Promise<Object> start(JuncTrack track, Junc junc);
 ```
