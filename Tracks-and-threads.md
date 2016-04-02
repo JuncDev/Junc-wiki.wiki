@@ -50,6 +50,6 @@ Well, thread load level has been computed, what's next? Next _Junc_ periodically
 
 ***
 
-I hope everything is clear now with tracks and thread management. That's time to learn how implement this in terms of [[scalability|Scalability]].
+I hope everything is clear with tracks and thread management. Now that's time to learn how to employ this in terms of [[scalability|Scalability]].
 
 
