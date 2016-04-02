@@ -14,9 +14,7 @@ _Junc_ start function takes argument of `JuncOptions` type, which provides _Junc
 Let's look the options in details:  
 * `monitorPeriod` is period in seconds at which monitoring is to be performed.
   Monitoring means here monitored values evaluation and writing. 
-  See [[monitoring|Monitoring]] page for details about monitoring.
-* `logPriority` is priority the logging utilizes.
-  See [[monitoring|Monitoring]] page for details about logging.
+* `logPriority` is priority the logging utilizes.  
 * `coreFactor` is factor applied to number of system cores (processors) to calculate maximum allowed number of threads.
   For example, if `coreFactor` is 2 and total number of system cores is 4 than _Junc_ uses not more than 8 threads.
   Actual number of used threads may be less if load level is low.
@@ -24,7 +22,8 @@ Let's look the options in details:
 * `controlPercent` is percents the control execution may take from full execution time at middle load level.
   This parameter may be used to control when _Junc_ takes decision that more threads are needed. Increasing `controlPercent` leads to increasing of calculated load level and therefore more threads may be run with the same actual load.  
 
-See also [[scalability|Scalability]] pages for details about tracks and threads management.
+See [[monitoring|Monitoring]] page for details about logging and monitoring.  
+See also [[scalability|Scalability]] pages for details about tracks and threads management.  
 
 
 ### Deploying stations
