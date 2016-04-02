@@ -15,7 +15,7 @@ Well, let's learn _Junc_ components and how to write _Junc_ application. First o
 shared formal Promise<Object> start(JuncTrack track, Junc junc);
 ```
 The method takes:
-* `JuncTrack` argument which is internally created station track, but you can instantiate more tracks using `Junc.newTrack()` method, see also [[scalability|Scalability]] page.  
+* `JuncTrack` argument which is internally created station track, but you can instantiate more tracks using `Junc.newTrack()` method, see also [[tracks and threads|Tracks and threads]] page.  
 * `Junc` argument which allows to interact with _Junc_ itself, create some general objects and get some lifecycle values.  
 
 `Start` method has to return `Promise` resolved with some `Object` (doesn't matter exact value of) if _station_
