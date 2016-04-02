@@ -83,7 +83,7 @@ Registration onConnected<Receive, Send> (
 ```  
   where `connected` is income connection handler.  
 * Errors using `JuncService.onError(void error(Throwable err))`, where `error` is error handler.
-* Closing using `JuncService.onClose(void close()), where `close` is close handler.
+* Closing using `JuncService.onClose(void close())`, where `close` is close handler.
 
 All methods `onConnected`, `onError` and `onClose` return `Registration` object, which may cancel the listener registration.
 
