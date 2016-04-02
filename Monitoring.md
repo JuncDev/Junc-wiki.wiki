@@ -134,4 +134,20 @@ myMeter.tick();
 
 ##### Junc core metrics
 
+_Junc core_ provides following metrics to be monitored:  
 
+* `Counter` of total number of deployed stations with name 'junc.core.stations'.   
+* `Counter` of number of currently executed threads with name 'junc.core.number of threads'.  
+* For each executed thread:  
+  * `Average` of thread load level (value from 0.0 to 1.0) with name
+    'junc.core.thread._thread ID_.load level'.  
+  * `Average` of thread execution queue size per execution loop
+    (number of functions in execution queue) with name
+    'junc.core.thread._thread ID_.size of queue per loop'.  
+* Each local service provide monitoring of:  
+  * `Counter` of number of connections with name 'service address.number of sockets'.  
+  * `Meter` of connection rate per second with name 'service address.connection rate'.  
+
+***
+
+Well, you are welcome to look through [[timers|Timers]] - the last subject of _Junc_ learning. 
