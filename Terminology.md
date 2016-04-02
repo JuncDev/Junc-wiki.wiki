@@ -92,4 +92,4 @@ Timer is intended to run some tasks on time. To create a timer use `JuncTrack.cr
 
 ***
 
-Now, when terminology is clear, it is time to [[learn the Junc|Learn]]
+Now, when terminology is clear, it is time to [[learn the Junc|Beginning]]
