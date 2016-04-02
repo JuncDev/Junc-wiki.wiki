@@ -1,5 +1,5 @@
 
-> See [[Terminology]] which describes some terms used here.
+> See [[terminology|Terminology]] with description some terms used here.
 
 
 ### _Junc_ structure
@@ -22,7 +22,7 @@ The method takes:
 `Start` method has to return `Promise` resolved with some `Object` (doesn't matter exact value of) if _station_
 is successfully started or rejected if starting is failed. Note: `Promise` may be instantiated using `JuncTrack.context.deferredPromise()` method.  
 
-> The `start` method is called internally by _Junc_ when station is [deploying](#deploying-stations).  
+> The `start` method is called internally by _Junc_ when station is [[deploying stations|Junc-application#deploying-stations]].  
 
 
 Well, _station_ is ready and it may:  
@@ -183,66 +183,4 @@ shared class EchoStation() satisfies Station {
 
 > Of course, it is not required to connect to registered service from the same station or track. Any station / track may do this.
 
-This is workable station but it still need to be deployed on _Junc_. See section [Deploying stations](#deploying-stations) below in order to learn how. But before going to the doplyement we will learn how to start the _Junc_.
-
-### Starting _Junc_ 
-
-Everything we have learnt above were about `herd.junc.api` module. But this module contains just _Junc_ API and is sufficient for stations coding. The _Junc_ core which manages stations and all elements they operates with is contained in module `herd.junc.core`. This module provides `startJuncCore` function to start the _Junc_.  
-The function takes a one argument of `JuncOptions` type which provides general _Junc_ options (see [[General Junc options]] for details) and returns `Promise` resolved with `Railway` object. This object allows to deploy stations, adding log and metric writers (see [[Monitoring]]) and stopping the _Junc_.
-
-
-### Deploying stations
-
-Stations make _Junc_ be configurable. You deploy only that stations you really need.  
-Station may be deployed by two ways:
-* Calling `Railway.deployStation()` method of `Railway` object which is returned by `startJuncCore` function, see section [Starting Junc](#starting-junc) above.
-* Calling `Junc.deployStation()` method of `Junc` object  which is provided to `Station.start()` of another deployed station.
-
-And as a summary - run function intended to start the _Junc_ and deploy _echo station_ coded [above](#example):  
-
-```Ceylon
-shared void run() {
-    // starting Junc
-    startJuncCore().onComplete (
-        // listen the Junc is started
-        (Railway railway) {
-            // deploying echo station
-            railway.deployStation(EchoStation()).onComplete (
-                (Object obj)
-                    => print("echo station is successfully deployed"),
-                (Throwable reason)
-                    => print("error while deploying echo station ``reason``")
-            );
-        }
-    );
-}
-```  
-
-
-### Tracks
-
-At the end of beginning tour let's say a couple words about tracks. Reading above sections you might ask yourself why service is registered on track and connections are established via track also. Hope this section gives an answer.
-
-Tracks are like circulatory system of the _Junc_ and every function is always called on some specific track. Moreover it is guaranteed that everything registered or created on some track works on that and only that track, i.e. all subsequent functions are called on that track.
-For example, if service is registered on some track all corresponding handlers of connections, sockets, listeners etc are called on that track. The same is true for client sockets.  
-
-Such system solves racing and synchronization issues and allows to optimize a number of executed threads. Simply, if all you do works on a one track you may forget about synchronization. At the same time exchanging data with `JuncSocket` allows to interact with service worked on another track in effective asynchronous way.  
-
-Now, I have to say - please, don't block a track! This may be common bottleneck of every asynchronous frameworks / libraries. And this is well applied to the _Junc_ also. Blocking means that some code takes a lot of time to compute and everything waits until it completes. This leads to losing 'asynchronousity'. So, repeat again - please, don't block!
-
-"- But if I need block?" Look on `JuncTrack.executeBlocked()` method which uses separated thread pool to execute blocking code.
-
-> Note: track is not the same as thread! Several tracks may work on the same thread and tracks may be redistributed over executed threads at any time in order to reach optimal load level.  
-
-More details about tracks management see in [[scalability|Scalability]] page.  
-
-
-***
-
-Begginning tour is completed here but you might continue with:  
-* [[Advanced communication]].  
-* [[Scalability]].  
-* [[Extensions]].  
-* [[Monitoring]].  
-* [[Timers]].  
-* [[Available stations|Stations]].
+This is workable station but it still need to be deployed on _Junc_. You may learn this in [[junc application|Junc-application]] page.
