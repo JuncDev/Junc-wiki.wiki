@@ -1,5 +1,7 @@
 > Before reading this page it is recommended to take a tour with [[terminology|Terminology]] and [[beginning|Beginning]].  
 
+What _Junc_ may offer in terms of scalability? Well, there is a combination of asyncronousity, track system, multithreading with flexible thread management system and services system.  
+But let's look everything step by step.
 
 ### Tracks
 
@@ -16,4 +18,5 @@ Now, I have to say - please, don't block a track! This may be common bottleneck 
 
 > Note: track is not the same as thread! Several tracks may work on the same thread and tracks may be redistributed over executed threads at any time in order to reach optimal load level. 
 
- 
+### Thread management
+
