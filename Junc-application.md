@@ -35,7 +35,7 @@ Station may be deployed by two ways:
 
 ***
 
-And as a summary - run function intended to start the _Junc_ and deploy _echo station_ coded [[beginning tour|Beginning#example]]:  
+And as a summary - run function intended to start the _Junc_ and deploy _echo station_ coded in [[beginning tour|Beginning#example]]:  
 
 ```Ceylon
 shared void run() {
