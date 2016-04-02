@@ -1,6 +1,4 @@
 
-### Module `herd.junc.core`
-
 Everything we have learnt in [[beginning|Beginning]] were about `herd.junc.api` module. But this module contains just _Junc_ API and is sufficient for stations coding. The _Junc_ core which manages stations and all elements they operates with is contained in module `herd.junc.core`.
 
 
