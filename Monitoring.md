@@ -115,15 +115,18 @@ And at third, get metrics and force them to put values:
 Gauger<String> myGauge = junc.monitor.gauge<String>("my gauge");
 myGauge.put("gauge value");
 
-// create or get Counter with name 'my counter' and increment it by a one
+// create or get Counter with name 'my counter'
+// and increment it by a one
 Counter myCounter = junc.monitor.counter("my counter");
 counter.increment();
 
-// create or get Average with name 'my average' and add averaging sample of XXX.XXX
+// create or get Average with name 'my average'
+// and add averaging sample of XXX.XXX
 Average myAverage = junc.monitor.average("my average");
 meAverage.sample(XXX.XXX);
 
-// create or get Meter with name 'my meter' and tick it with 1 event
+// create or get Meter with name 'my meter'
+// and tick it with 1 event
 Meter myMeter = junc.monitor.meter("my meter");
 myMeter.tick();
 ```
