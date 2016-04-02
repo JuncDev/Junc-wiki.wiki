@@ -6,8 +6,7 @@ This combination is based on a _multiservice_ feature - allowing to register a n
 
 > Strictly speaking _multiservices_ may not be supported everywhere but depends on [[service maintainer|Extensions#Workshops]] (workshop). At the same time every service maintainer implemented under [[JuncDev|https://github.com/JuncDev]] supports this feature, including _Junc_ [[local services|https://github.com/JuncDev/junc.core]] and [[TCP servers|https://github.com/JuncDev/junc.net]].  
 
-Clients see _multiservice_ as usual service and each connection request is redirected only to a one service from the set. _Junc_ somehow selects only one service, generally, one with the minimum number of currently opened connections.
-Registering services form _multiservice_ set on different tracks leads to desired scalability. Looks like rather simple. But there are a number features and possibilities, let's look them with following _multiservicing_ algorithm:  
+Clients see _multiservice_ as usual service and each connection request is redirected only to a one service from the set. _Junc_ somehow selects this one service from the set, generally, one with the minimum number of currently opened connections. Registering services from _multiservice_ set on different tracks leads to desired scalability. Looks like rather simple. But there are a number features and possibilities, let's look them with following _multiservicing_ algorithm:  
 
 1. 
 
