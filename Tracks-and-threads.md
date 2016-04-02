@@ -35,7 +35,7 @@ The first two parameters look like clear but the last parameter may be described
 > Let **Tj** is time during this event loop the _Junc_ performs its own calculations.  
 > Let **P = Pc * (Tf - Tj ) / Tj**.  
 > Then:  
-> * if **P** is about 1 the load level is middle.  
+> * if **P** is about 1 then load level is middle.  
 > * if **P** is less than 1 then load level is low.  
 > * if **P** is greater than 1 then load level is high.  
 >
