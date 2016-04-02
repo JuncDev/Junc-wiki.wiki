@@ -111,7 +111,7 @@ Promise<JuncSocket<To, From>> connect<To, From, Address>(Address address)
   given Address satisfies JuncAddress;
 ```  
 
-The method takes the same type parameters as `JuncTrack.registerService()` (see section [Services](#services) above).
+The method takes the same type parameters as `JuncTrack.registerService()` (see section [services](#services) above).
 
 > If service is registered using `union` types like `String|Integer` it is possible to connect to using narrow type, like just `String` in the given case.  
 
