@@ -5,12 +5,12 @@ Everything we have learnt in [[beginning|Beginning]] were about `herd.junc.api` 
 ### Starting _Junc_ 
 
 This module provides `startJuncCore` function to start the _Junc_.  
-The function takes a one argument of `JuncOptions` type which provides general _Junc_ options (see [[General Junc options]] for details) and returns `Promise` resolved with `Railway` object. This object allows to deploy stations, adding log and metric writers (see [[Monitoring]]) and stopping the _Junc_.
+The function takes a one argument of `JuncOptions` type which provides general _Junc_ options and returns `Promise` resolved with `Railway` object. This object allows to deploy stations, adding log and metric writers (see [[monitoring|Monitoring]]) and stopping the _Junc_.
 
 
 ### General Junc options
 
-_Junc_ start function (see [[starting Junc|Learn#starting-junc]]) takes argument of `JuncOptions` type, which provides _Junc_ general options.  
+_Junc_ start function takes argument of `JuncOptions` type, which provides _Junc_ general options.  
 Let's look the options in details:  
 * `monitorPeriod` is period in seconds at which monitoring is to be performed.
   Monitoring means here monitored values evaluation and writing. 
@@ -24,6 +24,8 @@ Let's look the options in details:
 * `controlPercent` is percents the control execution may take from full execution time at middle load level.
   This parameter may be used to control when _Junc_ takes decision that more threads are needed. Increasing `controlPercent` leads to increasing of calculated load level and therefore more threads may be run with the same actual load.  
 
+See also [[scalability|Scalability]] pages for details about tracks and threads management.
+
 
 ### Deploying stations
 
@@ -34,7 +36,7 @@ Station may be deployed by two ways:
 
 ***
 
-And as a summary - run function intended to start the _Junc_ and deploy _echo station_ coded [above](#example):  
+And as a summary - run function intended to start the _Junc_ and deploy _echo station_ coded [[beginning tour|Beginning#example]]:  
 
 ```Ceylon
 shared void run() {
