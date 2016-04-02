@@ -2,7 +2,7 @@
 [[Learn]]  
 - [[Terminology]]  
 - [[Beginning]]  
-- [[junc application]]  
+- [[Junc application]]  
 - [[Advanced communication]]  
 - [[Scalability]]  
 - [[Extensions]]  
