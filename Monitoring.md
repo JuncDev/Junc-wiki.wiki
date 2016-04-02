@@ -8,7 +8,31 @@ The main reason the logging is incorporated into monitoring is to provide a unif
 
 Log writer is used to write log messages to the 'World'. The writer has to satisfy `LogWriter` interface declared in `herd.junc.core` module. Before logging the writer has to be registered using `Railway.addLogWriter()` method, see [[starting Junc|Junc application]] on `Railaway` interface.
 
-This approach provides collecting log messages from different _Junc_ components into a one place and then write logging in independed from components way at application level.  
+Example:
+```Ceylon
+startJuncCore().onComplete (
+    (Railway railway) {
+        railway.addLogWriter (
+            object satisfies LogWriter {
+                shared actual void writeLogMessage (
+                    String identifier,
+                    Priority priority,
+                    String message,
+                    Throwable? throwable
+                ) {
+                    String str = if ( exists t = throwable )
+                                then " with error ``t.message```" else "";
+                    print( "``priority``: ``identifier`` sends '``message``'``str``" );
+                }
+            }
+        );
+    }
+);
+```
+
+Every `Monitor.logXXX` methods and `LogWriter.writeLogMessage` methods take _identifier_ parameter of `String` type. This parametr may be used in order to identify exact unit which sends the log message.  
+
+Described _logging_ approach provides collecting log messages from different _Junc_ components into a one place and then write logging in independed from components way at application level.  
 
 Logging may be done using `logXXX` methods of `Monitor` object.  
 Log priority may be set at _Junc_ starting, see [[general Junc options|Junc application#general-junc-options]].
@@ -23,10 +47,10 @@ Metric may be accessed or created by passing unique metric name to corresponding
 ##### Metric types.  
 
 _Junc_ offers four types of metrics:  
-* Gauge.
-* Counter.
-* Average.
-* Meter.
+* `Gauge` represents some possibly mutable value. 
+* `Counter`.
+* `Average`.
+* `Meter`.
  
 
 ##### Metrics evaluation and writing.
