@@ -2,7 +2,7 @@
 _Junc_ start function (see [[starting Junc|Learn#starting-junc]]) takes argument of `JuncOptions` type, which provides _Junc_ general options.  
 Let's look the options in details:  
 * `monitorPeriod` is period in seconds at which monitoring is to be performed.
-  Monitoring means here monitored values calculation and writing. 
+  Monitoring means here monitored values evaluation and writing. 
   See [[monitoring|Monitoring]] page for details about monitoring.
 * `logPriority` is priority the logging utilizes.
   See [[monitoring|Monitoring]] page for details about logging.
