@@ -20,9 +20,11 @@ startJuncCore().onComplete (
                     String message,
                     Throwable? throwable
                 ) {
-                    String str = if ( exists t = throwable )
+                    String str = if (exists t = throwable)
                                 then " with error ``t.message```" else "";
-                    print( "``priority``: ``identifier`` sends '``message``'``str``" );
+                    print (
+                        "``priority``: ``identifier`` sends '``message``'``str``"
+                    );
                 }
             }
         );
