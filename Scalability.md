@@ -5,7 +5,7 @@ What _Junc_ may offer in terms of scalability? Well, there is a combination of a
 
 ### Repeatable servicing
 
-Don't know if this term is correct. It means here simple registration a number of services with the same address. Strictly speaking this may not be possible everywhere but depends on service [[maintainer|Extensions#Workshops]]. At the same time every service maintainer implemented under [[JuncDev|https://github.com/JuncDev]] supports this feature, including _Junc_ [[local services|https://github.com/JuncDev/junc.core]] and [[TCP servers|https://github.com/JuncDev/junc.net]].  
+Don't know if this term is correct. It means here simple registration a number of services with the same address. Strictly speaking this may not be possible everywhere but depends on service [[maintainer|Extensions#Workshops]] (workshop). At the same time every service maintainer implemented under [[JuncDev|https://github.com/JuncDev]] supports this feature, including _Junc_ [[local services|https://github.com/JuncDev/junc.core]] and [[TCP servers|https://github.com/JuncDev/junc.net]].  
 
 When new connection is requested to such repeated services (registered with the same address), _Junc_ somehow selects only one of them, generally one with the minimum number of currently opened connections. So, if the services are registered on different tracks they may be executed on different threads which gives desired scalability level. Looks like rather simple. But there are a number features and possibilities, let's learn them.
 
