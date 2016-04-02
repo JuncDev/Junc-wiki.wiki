@@ -28,20 +28,22 @@ Well, is it better than just fixed thread pool? In conventional servers with kno
 Ok, may I control the thread management? There are three parameters to do this:  
 * Maximum number of threads the _Junc_ may execute. The number is computed as _a given factor_ multiply by _number of available cores_. With possibly variable number of available cores.
 * Period in event loop cycles used to perform tracks optimization.  
-* Control percentage. This is percent the control execution (or _Junc_ internal execution time) may take from full event loop execution time at middle load level. This parameter may be used to control when _Junc_ takes decision that more threads are needed. Increasing `controlPercent` leads to increasing of calculated load level and therefore more threads may be run with the same actual load.  
+* Control percentage. This is percent the control execution (or _Junc_ internal execution time) may take from full event loop execution time at middle load level. This parameter determines computed load level and may be used to control when _Junc_ takes decision that more threads are needed. Increasing `controlPercent` leads to increasing of calculated load level and therefore more threads may be run with the same actual load.  
 
 All three parameters are passed to _Junc_ when starting, see [[general Junc option|Junc application#general-junc-options]]).  
 
 > The last parameter may be described with more details.  
+> Let **Pc** is given control percentage.  
 > Let **Tf** is full event loop execution time.  
 > Let **Tj** is time during this event loop the _Junc_ performs its own calculations.  
-> Let **P = Tj / Tf * 100**.  
-> Let **Pc** is given control percentage.  
-> Then:
-> * if **P** is significantly less than **Pc** then load level is low.
-> * if **P** is significantly higher than **Pc** then load level is high.
-> * Otherwise the load level is middle.
-> This is, basically, a way how _Junc_ estimates load level.
+> Let **P = Pc Tj / Tf**.  
+> Then:  
+> * if **P** is about 1 the load level is middle.  
+> * if **P** is less than 1 then load level is low.  
+> * if **P** is greater than 1 then load level is high.  
+> This is, basically, a way how _Junc_ estimates thread load level.  
+> Base on the computed load level _Junc_ takes a decision if new thread is needed or some tracks must be moved to another thread.  
+> Note: the real procedure is complicated than described. It uses avegraged data over a number of cycles, takes into acount sleepping time and other. But, basically, that closed to described one.  
 
 I hope everything is clear now with tracks and thread management. Let's see how we can use this in terms of scalability.
 
