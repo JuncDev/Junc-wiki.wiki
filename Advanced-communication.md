@@ -162,5 +162,5 @@ With this approach particular event system may be developed and used in type-saf
 
 ***
 
-That's all about advanced communications but you migth continue with [[scalability|Scalability]] and [[extensions|Extensions]] which describe other interesting capabilities of the _Junc_.
+That's all about advanced communications but you migth continue with [[tracks and threads|Tracks and threads]], [[scalability|Scalability]] and [[extensions|Extensions]] which describe other interesting features of the _Junc_.
 
