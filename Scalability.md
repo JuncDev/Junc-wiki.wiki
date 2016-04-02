@@ -26,7 +26,7 @@ Periodically _Junc_ runs thread optimization, which redistributes tracks over ex
 Well, is it better than just fixed thread pool? In conventional servers with known number of cores it must have no significant effect since sleepped thread consumes a little resources. But in modern cloud system with variable number of available cores _Junc_ approach may be usefull. 
 
 Ok, may I control the thread management? There are three parameters to do this:  
-* Maximum number of threads the _Junc_ may execute. The number is computed as a given factor * number of available cores. With possibly variable number of available cores.
+* Maximum number of threads the _Junc_ may execute. The number is computed as 'a given factor' multiply by 'number of available cores'. With possibly variable number of available cores.
 * Period in event loop cycles used to perform tracks optimization.  
 * Control percentage. This is percent the control execution (or _Junc_ internal execution time) may take from full event loop execution time at middle load level. This parameter may be used to control when _Junc_ takes decision that more threads are needed. Increasing `controlPercent` leads to increasing of calculated load level and therefore more threads may be run with the same actual load.  
 
