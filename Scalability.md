@@ -17,7 +17,7 @@ Clients see _multiservice_ as usual service and each connection request is redir
 
 This strategy is basic and there several open questions:  
 * Every track with registered service has to be examined on loadl level, not only first one.  
-* At some time load level become low - is it possible ro stop some services and tracks?
+* At some time load level become low - is it possible to stop some services and tracks?
 
 
 
