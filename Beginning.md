@@ -73,14 +73,7 @@ This method has following type parameters:
 The method returnes `Promise` resolved with `JuncService` which represents registered service or rejected with some error if occured.
 
 Once service is registered it may listen on:  
-* Income connections using `JuncService.onConnected()` method, which is declared as follow  
-```Ceylon
-Registration onConnected<Receive, Send> (
-    void connected(JuncSocket<Receive, Send> socket)
-)
-	given Receive satisfies To
-	given Send satisfies From;
-```  
+* Income connections using `JuncService.onConnected(void connected(JuncSocket<To, From> socket))` method,
   where `connected` is income connection handler.  
 * Errors using `JuncService.onError(void error(Throwable err))`, where `error` is error handler.
 * Closing using `JuncService.onClose(void close())`, where `close` is close handler.
