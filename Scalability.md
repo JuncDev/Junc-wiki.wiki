@@ -6,9 +6,19 @@ This combination is based on a _multiservice_ feature - allowing to register a n
 
 > Strictly speaking _multiservices_ may not be supported everywhere but depends on [[service maintainer|Extensions#Workshops]] (workshop). At the same time every service maintainer implemented under [[JuncDev|https://github.com/JuncDev]] supports this feature, including _Junc_ [[local services|https://github.com/JuncDev/junc.core]] and [[TCP servers|https://github.com/JuncDev/junc.net]].  
 
-Clients see _multiservice_ as usual service and each connection request is redirected only to a one service from the set. _Junc_ somehow selects this one service from the set, generally, one with the minimum number of currently opened connections. Registering services from _multiservice_ set on different tracks leads to desired scalability. Looks like rather simple. But there are a number features and possibilities, let's look them with following _multiservicing_ algorithm:  
+Clients see _multiservice_ as usual service and each connection request is redirected only to a one service from the set. _Junc_ somehow selects this one service from the set, generally, one with the minimum number of currently opened connections. Registering services from _multiservice_ set on different tracks leads to desired scalability. Looks like rather simple. But there are a number features and possibilities, let's look them with following _multiservicing_ strategy:  
 
-1. 
+1. Register new service on some track. See [[services|Beginning#services]] on details.  
+2. Examine `JuncTrack.loadLevel` when new connection to service is requested.  
+3. If load level is high examine `Junc.overloaded`.
+4. If `Junc.overloaded` is `true` it means that all threads are executed with high load level and threads number reaches maximum allowable value. And there is nothing to do to improve the situation.  
+5. If `Junc.overloaded` is `false` new track may be added fairly.  
+6. Create new track using `Junc.newTrack()`. Register on the track the same service with the same address as in 1.  
+
+This strategy is basic and there several open questions:  
+* Every track with registered service has to be examined on loadl level, not only first one.  
+* At some time load level become low - is it possible ro stop some services and tracks?
+
 
 
 
