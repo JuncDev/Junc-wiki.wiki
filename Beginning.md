@@ -82,8 +82,6 @@ All methods `onConnected`, `onError` and `onClose` return `Registration` object,
 
 `Connected` handler takes `JuncSocket`, which implements _emitter-publisher_ pattern and may be used to exchange data with client.  
 
-> `Connected` handler may be registered using narrowing types of service. 
-
 Since close handler is presented the question may be raised - 'may service be closed outside'? The answer is yes, it may be. Here is list of cases when service is going to be closed and `close` handlers are called:  
 * Calling `JuncService.close()` method.
 * _Track_ the service is registered on is closed.
