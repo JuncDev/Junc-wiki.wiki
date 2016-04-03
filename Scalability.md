@@ -2,7 +2,7 @@
 
 What _Junc_ may offer in terms of scalability? Well, there is a combination of asyncronousity, track system, multithreading with flexible thread management and service system. In the previous [[chapter|Tracks and threads]] we have learnt track and thread management system. Let's look how we may combine this with [[service system|Beginning#services]] in order to reach desired scalability.  
 
-This combination is based on a _multiservice_ feature - allowing to register a number services with the same address.
+This combination is based on a _multiservice_ feature - allowing to register a number services with the same address simultaneously.
 
 > Strictly speaking _multiservices_ may not be supported everywhere but depends on [[service maintainer|Extensions#Workshops]] (workshop). At the same time every service maintainer implemented under [[JuncDev|https://github.com/JuncDev]] supports this feature, including _Junc_ [[local services|https://github.com/JuncDev/junc.core]] and [[TCP servers|https://github.com/JuncDev/junc.net]].  
 
