@@ -11,7 +11,7 @@ Clients see _multiservice_ as usual service and each connection request is redir
 1. Register new service on some track. See [[services|Beginning#services]] on details.  
 2. Examine `JuncTrack.loadLevel` when new connection to service is requested.  
 3. If load level is high examine `Junc.overloaded`.
-4. If `Junc.overloaded` is `true` it means that all threads are executed with high load level and threads number reaches maximum allowable value. And there is nothing to do to improve the situation.  
+4. If `Junc.overloaded` is `true` it means that all threads are executed with high load level and thread number reaches maximum allowable value. And there is nothing to do to improve the situation.  
 5. If `Junc.overloaded` is `false` new track may be added fairly.  
 6. Create new track using `Junc.newTrack()`. Register on the track the same service with the same address as in 1.  
 
