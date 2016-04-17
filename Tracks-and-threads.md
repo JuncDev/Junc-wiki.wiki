@@ -11,7 +11,7 @@ Such system solves racing and synchronization issues and allows to optimize a nu
 
 Now, I have to say - please, don't block a track! This may be common bottleneck of every asynchronous frameworks / libraries. And this is well applied to the _Junc_ also. Blocking means that some code takes a lot of time to compute and everything waits until it completes. This leads to losing 'asynchronousity'. So, repeat again - please, don't block!
 
-"- But if I need block?" Look on `JuncTrack.executeBlocked()` method which uses separated thread pool to execute blocking code.
+"- But if I need to block?" Look on `JuncTrack.executeBlocked()` method which uses separated thread pool to execute blocking code.
 
 > Note: track is not the same as thread! Several tracks may work on the same thread and tracks may be redistributed over executed threads at any time in order to reach optimal load level. 
 
