@@ -4,9 +4,18 @@ What _Junc_ may offer in terms of scalability? Well, there is a combination of a
 
 This combination is based on a _multiservice_ feature - allowing to register a number services with the same address simultaneously.
 
-> Strictly speaking _multiservices_ may not be supported everywhere but depends on [[service maintainer|Extensions#Workshops]] (workshop). At the same time every service maintainer implemented under [[JuncDev|https://github.com/JuncDev]] supports this feature, including _Junc_ [[local services|https://github.com/JuncDev/junc.core]] and [[TCP servers|https://github.com/JuncDev/junc.net]].  
+> Strictly speaking _multiservices_ may not be supported everywhere but depends on [[service maintainer|extensions#workshops]] (workshop). At the same time every service maintainer implemented under [[JuncDev|https://github.com/JuncDev]] supports this feature, including _Junc_ [[local services|https://github.com/JuncDev/junc.core]] and [[TCP servers|https://github.com/JuncDev/junc.net]].  
 
-Clients see _multiservice_ as usual service and each connection request is redirected only to a one service from the set. _Junc_ somehow selects this one service from the set, generally, one with the minimum number of currently opened connections. Registering services from _multiservice_ set on different tracks leads to desired scalability. Looks like rather simple. But there are a number features and possibilities, let's look them with following _multiservicing_ strategy:  
+Clients see _multiservice_ as usual service and each connection request is redirected only to a one service from the set. _Junc_ somehow selects this one service from the set, generally, a one with the minimum number of currently opened connections is selected. Registering services from _multiservice_ set on different tracks leads to desired scalability.
+
+
+### Static multiservice.
+
+You may register some fixed number of services on separated tracks. The number of services / tracks is prescribed and doesn't depend on actual load level and available cores. It is no reason to register more services / tracks then number of available threads which is defined as multiplication of number of available cores and a factor defined using [[General Junc options|junc-application#general-junc-options]]. This is ok for conventional servers where number of available cores is known.
+
+
+### Dynamic multiservice.
+
 
 1. Register new service on some track. See [[services|Beginning#services]] on details.  
 2. Examine `JuncTrack.loadLevel` when new connection to service is requested.  
