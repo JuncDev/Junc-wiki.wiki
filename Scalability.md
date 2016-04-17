@@ -11,12 +11,12 @@ Clients see _multiservice_ as usual service and each connection request is redir
 
 ### Static multiservicing.
 
-You may register some fixed number of services on separated tracks. The number of services / tracks is prescribed and doesn't depend on actual load level and available cores. It is no reason to register more services / tracks then number of available threads which is defined as multiplication of number of available cores and a factor defined using [[General Junc options|junc-application#general-junc-options]]. This is ok for conventional servers where number of available cores is known.
+You may register some fixed number of services on separated tracks. The number of services / tracks is prescribed and doesn't depend on actual load level and available cores. It is no reason to register more services / tracks then number of available threads which is defined as factor of available cores number (see [[general Junc options|junc-application#general-junc-options]]). This is ok for conventional servers where number of available cores is known.
 
 
 ### Dynamic multiservicing.
 
-This is a technique which allows to register / unregister new services dynamically at runtime. It may be useful in cloud system where number of available cores may depend on actual system loading.  
+This technique allows to register / unregister new services dynamically at runtime. It may be useful in cloud system where number of available cores may depend on actual system loading.  
 
 
 1. Register new service on some track. See [[services|Beginning#services]] on details.  
