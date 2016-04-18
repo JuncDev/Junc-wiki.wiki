@@ -16,20 +16,16 @@ You may register some fixed number of services on separated tracks. The number o
 
 ### Dynamic multiservicing.
 
-This technique allows to register / unregister new services dynamically at runtime. It may be useful in cloud system where number of available cores may depend on actual system loading.  
+This technique allows to register / unregister new services dynamically at runtime. It may be useful in cloud system where number of available cores may depend on actual system loading. Following strategy may be proposed in order to utilize dynamic multiservicing:
 
+1. Let's take a list of registered services and tracks the services work on.  
+2. Periodically examine `JuncTrack.loadLevel` of each used track. This may be done using timers or even more better each time when new connection is requsted.  
+3. If every track load level is high then it is time to [[register new service|Beginning#services]].  
+4. Before registering new service check if _Junc_ may create new thread (see `Junc.threadable`). If no new thread can be run then there is no positive effect of new service registering.  
+5. Again - periodically examine `JuncTrack.loadLevel` of each used track. This may be done when connection is closed.  6. If no tracks work at high level, then block services with low load level track. Blocked services are forbidden to connect to.  
+7. Check if blocked service have no opened connections and close the service and track it works on.  
 
-1. Register new service on some track. See [[services|Beginning#services]] on details.  
-2. Examine `JuncTrack.loadLevel` when new connection to service is requested.  
-3. If load level is high examine `Junc.overloaded`.
-4. If `Junc.overloaded` is `true` it means that all threads are executed with high load level and thread number reaches maximum allowable value. And there is nothing to do to improve the situation.  
-5. If `Junc.overloaded` is `false` new track may be added fairly.  
-6. Create new track using `Junc.newTrack()`. Register on the track the same service with the same address as in 1.  
-
-This strategy is basic and there several open questions:  
-* Every track with registered service has to be examined on loadl level, not only first one.  
-* At some time load level become low - is it possible to stop some services and tracks?
-
+For the convinience this strategy is already implemented - see `herd.junc.api.MultiService` class.  
 
 
 
