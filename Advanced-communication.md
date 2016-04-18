@@ -52,8 +52,8 @@ shared class EchoStation() satisfies Station {
    // station start method
    shared actual Promise<Object> start(JuncTrack track, Junc junc) {
       // register echo service which receives messages
-      return track.registerService<Nothing, StringMessage, ServiceAddress>(echoAddress)
-         .onComplete (
+      return track.registerService<Nothing, StringMessage, ServiceAddress>
+         (echoAddress).onComplete (
             // service registration handler
             (JuncService<Nothing, StringMessage> service) {
                // service has been registered - listen connection
