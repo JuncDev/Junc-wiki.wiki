@@ -41,7 +41,7 @@ Socket pair may be created using `Junc.socketPair`.
 `JuncService` may be described as unit which do some job once requested and provides response on results. One service connected both service and client get `JunckSocket` to exchange data between.  
 
 Services are differ by data types and address.  Several _local_ services can be registered on the same address.
-In this case _Junc_ chooses specific service when connection is requested by number of actual connections. This may not be true for every service type but depends on particular [[workshop|Extensions#workshops]].
+In this case _Junc_ chooses specific service when connection is requested by number of actual connections. This may not be true for every service type but depends on particular [workshop](#workshop).
 
 
 ##### Address.
