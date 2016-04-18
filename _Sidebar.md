@@ -10,5 +10,6 @@
 - [[Monitoring]]  
 - [[Timers]]  
 
+[[Examples]]
 [[Available stations|Stations]]  
 [[Project structure]]  
