@@ -38,10 +38,10 @@ Socket pair may be created using `Junc.socketPair`.
 
 ##### Service.
 
-`JuncService` is an element which can be connected to with `JuncSocket` and asked to perform some pay load.  
+`JuncService` may be described as unit which do some job once requested and provides response on results. One service connected both service and client get `JunckSocket` to exchange data between.  
 
 Services are differ by data types and address.  Several _local_ services can be registered on the same address.
-In this case _Junc_ chooses specific service when connection is requested by number of actual connections. This may not be true for every service type but depends on particular [workshop](#workshop).
+In this case _Junc_ chooses specific service when connection is requested by number of actual connections. This may not be true for every service type but depends on particular [Extensions#workshops](#workshop).
 
 
 ##### Address.
@@ -49,7 +49,7 @@ In this case _Junc_ chooses specific service when connection is requested by num
 Address identifies specific service to connect to by:
 * Actual `type` of address value which defines type of service to connect to.
   For example, net or file.
-* Identification within value.
+* Address identificator.
   For example, `ServiceAddress` uses `String` name.
   Some net service may use host and port identification.
  
