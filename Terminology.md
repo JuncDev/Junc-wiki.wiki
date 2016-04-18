@@ -33,7 +33,7 @@ Socket pair may be created using `Junc.socketPair`.
 
 ##### Message.
  
-`Message` is a convinient way to exchange some data, reply on and organize some dialog.    
+`Message` is a convinient way to exchange some data, reply on and organize dialog.    
 
 
 ##### Service.
