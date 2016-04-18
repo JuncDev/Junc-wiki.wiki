@@ -25,28 +25,28 @@ Well, is it better than just fixed thread pool? In conventional servers with kno
 Ok, may I control the thread management? Yes, _Junc_ offers three parameters to do this:  
 * Maximum number of threads the _Junc_ may execute. The number is computed as _a given factor_ multiply by _number of available cores_. With possibly variable number of available cores.  
 * Period in event loop cycles used to perform threads optimization.  
-* Control percentage. This is percent the control execution (or _Junc_ internal execution time) may take from full event loop execution time at middle load level. This parameter determines computed load level and may be used to control when _Junc_ takes decision that more threads are needed. Basically, increasing _control percentage_ leads to computed load level growth and therefore more threads may be executed with the same actual load.  
+* Time limit. This parameter is used to calculate track load level.  
 
 All three parameters are passed to _Junc_ when starting, see [[general Junc options|Junc application#general-junc-options]].  
 
-The first two parameters look like clear but the last parameter may be described with more details:  
-> Let **Pc** is a given control percentage.  
-> Let **Tf** is full event loop execution time.  
-> Let **Tj** is time during this event loop the _Junc_ performs its own calculations.  
-> Let **P = Pc * (Tf - Tj ) / Tj**.  
-> Then:  
-> * if **P** is about 1 then load level is middle.  
-> * if **P** is less than 1 then load level is low.  
-> * if **P** is greater than 1 then load level is high.  
->
-> This is, basically, a way how _Junc_ estimates thread load level.  
-> Note: the real procedure is more complicated than described. It uses avegraged data over a number of cycles, takes into acount sleepping time and other. But, basically, this is close to described one.  
+### Track and thread load level
+
+Load level can be one of low, middle or high:  
+> Let *T* is averaged over a number of loops track loop time.  
+> Let *Tlim* is time limit provided with [[general Junc options|Junc application#general-junc-options]].  
+> If *T* is much smaller than *Tlim* then track load level is low.  
+> If *T* is greater than *Tlim* then track load level is high.  
+> Otherwise track load level is middle.  
+
+Thread load level is calculated using weighted mean load level of track currently worked on the thread. The weight is ratio of track loop time and sum of loop times of all tracks worked on the thread.  
 
 Well, thread load level has been computed, what's next? Next _Junc_ periodically runs optimization cycle which:  
 1. Looks if it is possible to redistribute tracks over currently executed threads in order to get optimal load level.
    Optimal means close to middle for each thread.  
 2. Looks if some threads have low load level and if it is possible to move all tracks from such threads to other ones and stop low load threads.  
 3. Looks is some threads have high load level and starts new thread if number of currently executed thread is less than admitted number.  
+
+> optimization period may be specified with [[general Junc options|Junc application#general-junc-options]].
 
 ***
 
