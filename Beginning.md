@@ -126,7 +126,9 @@ As was mentioned above _Junc_ core provides only one service type, which called 
 
 ### Example
 
-Now we know everything to implement the first workable _station_. This station registers local echo service and connects to.
+Now we know everything to implement the first workable _station_. This station registers local echo service and connects to.  
+
+> The example is available on [examples folder](https://github.com/JuncDev/Junc-wiki/tree/master/examples/source/herd/junc/examples/echo).  
 
 ```Ceylon
 
@@ -172,7 +174,5 @@ shared class EchoStation() satisfies Station {
 ```
 
 > Of course, it is not required to connect to registered service from the same station or track. Any station / track may do this.  
-
-> This example is available on [examples folder](examples/source/herd/junc/examples/echo/.  
 
 This is workable station but it still need to be deployed on _Junc_. You may learn this in [[Junc application]] page.
