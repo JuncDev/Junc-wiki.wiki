@@ -15,11 +15,9 @@ Let's look the options in details:
 * `monitorPeriod` is period in seconds at which monitoring is to be performed.
   Monitoring means here monitored values evaluation and writing. 
 * `logPriority` is priority the logging utilizes.  
-* `coreFactor` is factor applied to number of system cores (processors) to calculate maximum allowed number of threads.
-  For example, if `coreFactor` is 2 and total number of system cores is 4 than _Junc_ uses not more than 8 threads.
-  Actual number of used threads may be less if load level is low.
+* `coreFactor` is factor applied to number of system cores (processors) to calculate maximum allowed number of threads. For example, if `coreFactor` is 2 and total number of system cores is 4 than _Junc_ uses not more than 8 threads. Actual number of used threads may be less if load level is low.
 * `optimizationPeriodInCycles` is period in event loop cycles used to perform _tracks_ optimization. This means the _Junc_ optimizes or redistributes tracks over executed threads each `optimizationPeriodInCycles` event loop cycle.
-* `controlPercent` is percents the control execution (or _Junc_ internal execution time) may take from full event loop execution time at middle load level. This parameter may be used to control when _Junc_ takes decision that more threads are needed. Increasing `controlPercent` leads to increasing of calculated load level and therefore more threads may be run with the same actual load.  
+* `timeLimit`, milliseconds which if track loop exceeds it considered as high loaded. See details in [[thread management|Tracks-and-threads#thread-management]].  
 
 See [[monitoring|Monitoring]] for details about logging and monitoring.  
 See also [[tracks and threads|Tracks and threads]] for details about tracks and threads management.  
