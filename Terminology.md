@@ -23,7 +23,7 @@ Context may not be instantiated separately, it is always go together with _track
  
 `Emitter` is some kind of asynchronous stream - it periodically emits some values.  
 `Publisher` is intended to publish to the given `Emitter`.  
-`JuncSocket` is intended to communicate to other _Junc_ elements and to the World.  
+`JuncSocket` is intended to communicate to other _Junc_ components and to the World.  
 Basically, _junc socket_ is a combination of `Emitter` and `Publisher`. Sockets always work in pair.
 So, first socket in pair publishes to second one and emits values published to paired socket.  
 
