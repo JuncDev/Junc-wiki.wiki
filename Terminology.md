@@ -6,8 +6,8 @@ _Work context_ is an element which provides execution of functions of any _Junc_
 I.e. any _Junc_ element executes on one and only one work context. This context provides function execution
 in a given order, so any elements working on the same context can avoid synchronization problems.   
 At the same time work context is not the same as `thread`. Several context can be executed on a one `thread`.
-Morevoer each given context is not attached to some specific `thread`
-and can be moved to another one during lifecycle.
+Moreover each given context is not attached to some specific `thread`
+and can be moved to another one during lifecycle. At the same time it is guaranteed that only one thread executes given context at a given time.  
 Context may not be instantiated separately, it is always go together with track.  
  
 _Track_ provides registration, deploying and instantiation _Junc_ elements. 
