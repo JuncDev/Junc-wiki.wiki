@@ -1,8 +1,8 @@
-#### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/Logo.jpg width=18px> _Junc_.  
+#### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/Logo.jpg width=18px> _Junc_  
 
 Clear, simple and extensible asynchronous platrom written in [[Ceylon|http://ceylon-lang.org/]].
 
-#### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/features.jpg width=20px> Features.
+#### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/features.jpg width=20px> Features
 
 * Non-blocking and asynchronous.
 * Multithread with automatic thread management by load level.
@@ -12,7 +12,7 @@ Clear, simple and extensible asynchronous platrom written in [[Ceylon|http://cey
 * Unified in terms of interaction with any services (local, TCP, file, http, etc).
 
 
-#### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/content.jpg width=20px> Content.
+#### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/content.jpg width=20px> Content
 
 [[Learn]] - how to use the _Junc_.  
 [[Stations]] - list of available _stations_.  
@@ -20,6 +20,6 @@ Clear, simple and extensible asynchronous platrom written in [[Ceylon|http://cey
 [[Project structure]] - repositories under the _Junc_ project.  
 
 
-#### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/architecture.jpg width=20px> Junc.core architecture.
+#### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/architecture.jpg width=20px> Junc.core architecture
 
 ![](https://github.com/JuncDev/Junc-wiki/blob/master/images/JuncCoreArchitecture.jpg)
