@@ -11,6 +11,8 @@ In order to use messages service has to be registered with `Message` data types.
 
 Looking on an example is possibly better than a long discussion. Let's implement echo service similar to one exampled in [[beginning|Beginning#example]] tour.
 
+> The example is available on [examples folder](https://github.com/JuncDev/Junc-wiki/tree/master/examples/source/herd/junc/examples/echomsg).  
+
 ```Ceylon
 
 // Message which contains String body and can be replied with String
