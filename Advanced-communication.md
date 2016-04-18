@@ -26,7 +26,7 @@ shared class EchoStation() satisfies Station {
    void onEchoService(JuncTrack track)(JuncSocket<StringMessage, Nothing> socket) {
        // listen income messages and reply on with received data
        socket.onData((StringMessage data)
-           => data.reply(track.createMessage(data.body)));
+           => data.reply(track.createMessage<String, String>(data.body)));
    }
 
    // echo client handler
@@ -51,20 +51,16 @@ shared class EchoStation() satisfies Station {
 
    // station start method
    shared actual Promise<Object> start(JuncTrack track, Junc junc) {
-     // register echo service which receives messages
-     return track.registerService<Nothing, StringMessage, ServiceAddress>
-         (echoAddress).compose (
-             // service registration handler
-             (JuncService<String, String> service) {
-                // service has been successfuly registered!
-                // setup onConnected handler
-                service.onConnected(onEchoService(track));
-                // connect to echo service
-                return track.connect<Nothing, StringMessage, ServiceAddress>
-                  (echoAddress).onComplete(onEchoClient(track));
-             }
+      // register echo service which receives messages
+      return track.registerService<Nothing, StringMessage, ServiceAddress>(echoAddress)
+         .onComplete (
+            // service registration handler
+            (JuncService<Nothing, StringMessage> service) {
+               // service has been registered - listen connection
+               service.onConnected(onEchoService(track));
+            }
          );
-     }
+   }
 }
 
 ```
@@ -106,6 +102,8 @@ track.juncEvents.onData((ServiceAddedEvent<String, String> event) => ...);
 Powerful, isn't it!
 
 Now we can rewrite example from [[beginning tour|Beginning#example]] to listen service added event and then connect to:
+
+> The example is available on [examples folder](https://github.com/JuncDev/Junc-wiki/tree/master/examples/source/herd/junc/examples/echo).  
 
 ```Ceylon
 
