@@ -4,7 +4,7 @@ Everything we have learnt in [[beginning tour|Beginning]] were about `herd.junc.
 
 ### Starting _Junc_ 
 
-This module provides `startJuncCore` function to start the _Junc_.  
+`herd.junc.core` module provides `startJuncCore` function to start the _Junc_.  
 The function takes a one argument of `JuncOptions` type which provides general _Junc_ options and returns `Promise` resolved with `Railway` object. This object allows to deploy stations, adding log and metric writers (see [[monitoring|Monitoring]]) and stopping the _Junc_.
 
 
