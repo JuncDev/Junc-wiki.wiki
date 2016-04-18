@@ -38,7 +38,7 @@ Load level can be one of low, middle or high:
 > If *T* is greater than *Tlim* then track load level is high.  
 > Otherwise track load level is middle.  
 
-Thread load level is calculated using weighted mean load level of track currently worked on the thread. The weight is ratio of track loop time and sum of loop times of all tracks worked on the thread.  
+Thread load level is calculated using weighted mean load level of tracks currently worked on the thread. Where the weight is ratio of track loop time and sum of loop times of all tracks worked on the thread.  
 
 Well, thread load level has been computed, what's next? Next _Junc_ periodically runs optimization cycle which:  
 1. Looks if it is possible to redistribute tracks over currently executed threads in order to get optimal load level.
