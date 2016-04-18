@@ -2,7 +2,7 @@
 
 Lifecycle monitoring of _Junc_ application is available using `Monitor` interface declared in `herd.junc.api.monitor` package. The instance of the `Monitor` is available at `Junc.monitor` attribute. Application monitoring consists of two subjects: logging and instrumenting with metrics. Let's look on them in details.
 
-### Logging.
+### Logging
 
 The main reason the logging is incorporated into monitoring is to provide a unified way to log within different _Junc_ components. This doesn't limit you to use your favourite logging framework since _Junc_ just put logging messages into a common place and asks registered _log writers_ to write log message.  
 
@@ -40,13 +40,13 @@ Logging may be done using `logXXX` methods of `Monitor` object.
 Log priority may be set at _Junc_ starting, see [[general Junc options|Junc application#general-junc-options]].
 
 
-### Metrics.
+### Metrics
 
 This is a way to instrumenting application with some lifecycle parameters, priodically evaluate them and write to the 'World'. Metrics classes / interfaces are declared in package `herd.junc.api.monitor`.  
 Metric may be accessed or created by passing unique metric name to corresponding `Monitor` method.  
 
 
-##### Metric types.  
+##### Metric types
 
 _Junc_ offers four types of metrics:  
 * `Gauge` represents some, possibly mutable, value. When gauge is avaluated it just return value it contains at avaluation time.  
@@ -56,7 +56,7 @@ _Junc_ offers four types of metrics:
 
 > Metrics are evaluated internally by _Junc_ using given evaluation period.  
 
-##### Metrics evaluation and writing.
+##### Metrics evaluation and writing
 
 Metrics are evaluated and written periodically using period specified to _Junc_ starting function (see [[general Junc options|Junc application#general-junc-options]]).
 
@@ -66,7 +66,7 @@ In order to write metrics `MetricWriter` has to be added using `Railaway.addMetr
 
 `MetricWriter` declares only one method `MetricWriter.writeMetric()` which takes only a one argument with a set of all currently available metrics.  
 
-##### Example:
+##### Example
 
 At first, implement metric writer, here it just prints all metrics.
 
