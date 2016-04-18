@@ -48,9 +48,18 @@ shared class EchoStation() satisfies Station {
            )
        );
    }
+	
+   // listenes service added event and establish connection to
+   void onEchoServiceRegistered(JuncTrack track)(ServiceAddedEvent<Nothing, StringMessage> event) {
+      if (is ServiceAddress address = event.service.address) {
+         track.connect<Nothing, StringMessage, ServiceAddress>(address)
+            .onComplete(onEchoClient(track));            
+      }
+   }
 
    // station start method
    shared actual Promise<Object> start(JuncTrack track, Junc junc) {
+      track.juncEvents.onData(onEchoServiceRegistered(track));      
       // register echo service which receives messages
       return track.registerService<Nothing, StringMessage, ServiceAddress>
          (echoAddress).onComplete (
