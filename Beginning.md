@@ -26,7 +26,7 @@ is successfully started or rejected if starting is failed. Note: `Promise` may b
 
 Well, _station_ is ready and it may:  
 * [register services](#services)  
-* [connecting to services](#connecting-to-service)  
+* [request connection to services](#connecting-to-service)  
 * [[register connectors|Extensions#connectors]]  
 * [[register workshops|Extensions#workshops]]  
 
