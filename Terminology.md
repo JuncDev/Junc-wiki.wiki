@@ -8,10 +8,8 @@ in a given order, so any elements working on the same context can avoid synchron
 At the same time work context is not the same as `thread`. Several context can be executed on a one `thread`.
 Moreover each given context is not attached to some specific `thread`
 and can be moved to another one during lifecycle. At the same time it is guaranteed that only one thread executes given context at a given time.  
-Context may not be instantiated separately, it is always go together with track.  
- 
-_Track_ provides registration, deploying and instantiation _Junc_ elements. 
-Track is provided to _station_ at deploying (see below) also new track may be created using `Junc.newTrack`method.  
+
+Context may not be instantiated separately, it is always go together with _track_ which provides registration, deploying and instantiation _Junc_ elements. Track is provided to _station_ at deploying (see below) also new track may be created using `Junc.newTrack`method.  
  
  
 ##### Promise and resolver.
