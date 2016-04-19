@@ -25,7 +25,7 @@ This technique allows to register / unregister new services dynamically at runti
 5. Again - periodically examine `JuncTrack.loadLevel` of each used track. This may be done when connection is closed.  6. If no tracks work at high level, then block services with low load level track. Blocked services are forbidden to connect to.  
 7. Check if blocked service have no opened connections and close the service and track it works on.  
 
-For the convinience this strategy is already implemented - see `herd.junc.api.MultiService` class.  
+For the convenience this strategy is already implemented - see `herd.junc.api.MultiService` class. Which implements above strategy and works as service factory. So, you have to implement inner `ServiceHandler` class which is responsible for particular service business and request treatment.  
 
 
 ***
