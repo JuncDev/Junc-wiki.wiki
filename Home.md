@@ -1,6 +1,6 @@
 #### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/Logo.jpg width=18px> _Junc_  
 
-Clear, simple and extensible asynchronous platrom written in [[Ceylon|http://ceylon-lang.org/]].
+Clear, simple and extensible asynchronous platform written in [[Ceylon|http://ceylon-lang.org/]].
 
 #### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/features.jpg width=20px> Features
 
