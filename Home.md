@@ -9,7 +9,7 @@ Clear, simple and extensible asynchronous platform written in [[Ceylon|http://ce
 * Configurable and extensible with components which are called _stations_ and are _Junc_ work units.
 * Event driven with point-to-point connections and request / response pattern.
 * Scalable with _services_ which listen connections to and are responsible for request processing.
-* Unified in terms of interaction with any services (local, TCP, file, http, etc).
+* Unified in terms of interaction with any services (local, TCP, file, http, db, etc).
 
 
 #### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/content.jpg width=20px> Content
