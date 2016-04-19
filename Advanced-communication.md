@@ -53,12 +53,10 @@ shared class EchoStation() satisfies Station {
 	
    // listenes service added event and establish connection to
    void onEchoServiceRegistered(JuncTrack track)
-      (ServiceAddedEvent<Nothing, StringMessage> event)
+      (ServiceAddedEvent<Nothing, StringMessage, ServiceAddress> event)
    {
-      if (is ServiceAddress address = event.service.address) {
-         track.connect<Nothing, StringMessage, ServiceAddress>(address)
-            .onComplete(onEchoClient(track));            
-      }
+      track.connect<Nothing, StringMessage, ServiceAddress>(event.service.address)
+         .onComplete(onEchoClient(track));            
    }
 
    // station start method
@@ -93,24 +91,24 @@ It may be recommended to read also Gavin King [[post|http://ceylon-lang.org/blog
 
 The main _eventing_ idea is to use cute way to subsribe on particular event we are interested in.  
 
-As example let's look on _Junc_ events. _Junc_ sends these events to every created track. So, anybody may subscribe to. The events include [[service|Beginning#services]], [[connector|Extensions#connectors]] and [[workshop|Extensions#workshops]] adding and closing.
+We have already seen events in above example with `onEchoServiceRegistered` function which listens one of _Junc event. Let's have more detailed look on them. _Junc_ sends these events to every created track. So, anybody may subscribe to. The events include [[service|Beginning#services]], [[connector|Extensions#connectors]] and [[workshop|Extensions#workshops]] adding and closing.
 
 The _JuncEvent_ is declared as follow:
 
 ```Ceylon
 shared abstract class JuncEvent()
-  of ServiceAddedEvent<Nothing, Nothing>
-  |ServiceClosedEvent<Nothing, Nothing>
+  of ServiceAddedEvent<Nothing, Nothing, JuncAddress>
+  |ServiceClosedEvent<Nothing, Nothing, JuncAddress>
   |ConnectorAddedEvent<Nothing, Nothing, Nothing>
   |ConnectorRemovedEvent<Nothing, Nothing, Nothing>
-  |WorkshopAddedEvent<Nothing, Nothing, Nothing>
-  |WorkshopRemovedEvent<Nothing, Nothing, Nothing>
+  |WorkshopAddedEvent<Nothing, Nothing, JuncAddress>
+  |WorkshopRemovedEvent<Nothing, Nothing, JuncAddress>
 {}
 ```
 
-We may receive any of the above events listening `JuncTrack.juncEvents`. Consider now we are interested in service added event of specific type. Say, we interested in `ServiceAddedEvent<String, String>` to be notified when `JuncService<String, String>` is registered. That's possible by adding listener of corresponding type:  
+We may receive any of the above events listening `JuncTrack.juncEvents`. Consider now we are interested in service added event of specific type. Say, we interested in `ServiceAddedEvent<String, String, ServiceAddress>` to be notified when `JuncService<String, String>` with address of `ServiceAddress` type is registered. That's possible by adding listener of corresponding type:  
 ```Ceylon
-track.juncEvents.onData((ServiceAddedEvent<String, String> event) => ...);
+track.juncEvents.onData((ServiceAddedEvent<String, String, ServiceAddress> event) => ...);
 ```  
 Powerful, isn't it!
 
@@ -144,12 +142,10 @@ shared class EchoStation() satisfies Station {
    
     // listener of service added event
     void onEchoServiceRegistered(JuncTrack track)
-           (ServiceAddedEvent<String, String> event)
+           (ServiceAddedEvent<String, String, ServiceAddress> event)
     {
-        if (is ServiceAddress address = event.service.address) {
-           track.connect<String, String, ServiceAddress>(address)
-              .onComplete(onEchoClient);            
-        }
+        track.connect<String, String, ServiceAddress>(address)
+           .onComplete(onEchoClient);            
     }
 
     // station start method
