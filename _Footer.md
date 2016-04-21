@@ -1,1 +1,1 @@
-### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/Logo.jpg width=16px>  _Junc_
+### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/Logo.jpg height=32px>
