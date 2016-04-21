@@ -1,6 +1,7 @@
-#### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/Logo.jpg width=18px> _Junc_  
-
+<img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/Logo.jpg height=32px>  
 Clear, simple and extensible asynchronous platform written in [[Ceylon|http://ceylon-lang.org/]].
+***  
+
 
 #### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/features.jpg width=20px> Features
 
