@@ -5,7 +5,7 @@
 - [[Junc application]]  
 - [[Advanced communication]]  
 - [[Tracks and threads]]
-- [[Intelligent scalability]]  
+- [[Intelligent scalability|scalability]]  
 - [[Extensions]]  
 - [[Monitoring]]  
 - [[Timers]]  
