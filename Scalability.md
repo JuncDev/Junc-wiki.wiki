@@ -30,5 +30,5 @@ For the convenience this strategy is already implemented - see `herd.junc.api.Mu
 
 ***
 
-We have learnt architecture of the _Junc_ application, communications between application units, track / thread system and ways to make application scalable. Let's see [[next section|Extensions]] which describes posibilities th _Junc_ offers to be extensible.  
+We have learnt architecture of the _Junc_ application, communications between application units, track / thread system and ways to make application scalable. Let's see [[next section|Extensions]] which describes posibilities the _Junc_ offers to make extensible applications.  
 
