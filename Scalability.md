@@ -14,9 +14,9 @@ Clients see _multiservice_ as usual service and each connection request is redir
 You may register some fixed number of services on separated tracks. The number of services / tracks is prescribed and doesn't depend on actual load level and available cores. It is no reason to register more services / tracks then number of available threads which is defined as factor of available cores number (see [[general Junc options|junc-application#general-junc-options]]). This is ok for conventional servers where number of available cores is known.
 
 
-### Dynamic multiservicing.
+### Intelligent multiservicing.
 
-This technique allows to register / unregister new services dynamically at runtime. It may be useful in cloud system where number of available cores may depend on actual system loading. Following strategy may be proposed in order to utilize dynamic multiservicing:
+This technique allows to register / unregister new services dynamically at runtime. It may be useful in cloud system where number of available cores may depend on actual system loading. Following strategy may be proposed in order to utilize intelligent multiservicing:
 
 1. Let's take a list of registered services and tracks the services work on.  
 2. Periodically examine `JuncTrack.loadLevel` of each used track. This may be done using timers or even more better each time when new connection is requsted.  
