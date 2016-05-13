@@ -5,6 +5,7 @@ Clear, simple and extensible asynchronous platform written in [[Ceylon|http://ce
 
 #### <img src=https://github.com/JuncDev/Junc-wiki/blob/master/images/features.jpg width=20px> Features
 
+* Optimized for both conventional servers and cloud platforms.
 * Non-blocking and asynchronous.
 * Multithread with automatic thread management by system load level.
 * Configurable and extensible with components which are called _stations_ and are _Junc_ work units.
