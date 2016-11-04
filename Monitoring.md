@@ -49,7 +49,7 @@ Metric may be accessed or created by passing unique metric name to corresponding
 ##### Metric types
 
 _Junc_ offers four types of metrics:  
-* `Gauge` represents some, possibly mutable, value. When gauge is avaluated it just return value it contains at avaluation time.  
+* `Gauge` represents some, possibly mutable, value. When gauge is evaluated it just returns value it contains at the moment.  
 * `Counter` measures some number, for example, number of opened files or number of connections etc.
 * `Average` measures some averaged or mean value. The averaging is performed within evaluaton period, see [next section](#metrics-evaluation-and-writing). This means the value is counted from one evaluation and up to next and then it is reseted to inital state. Such averaging is useful to see dynamic of some value with time.  
 * `Meter` measures a mean rate (per second) at which a set of events occur. This may be used to measure, for example, a number of bytes send via TCP socket per second or something like that.  
