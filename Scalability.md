@@ -19,7 +19,7 @@ You may register some fixed number of services on separated tracks. The number o
 This technique allows to register / unregister new services dynamically at runtime. It may be useful in cloud system where number of available cores may depend on actual system loading. Following strategy may be proposed in order to utilize intelligent multiservicing:
 
 1. Let's take a list of registered services and tracks the services work on.  
-2. Periodically examine `JuncTrack.loadLevel` of each used track. This may be done using timers or even more better each time when new connection is requsted.  
+2. Periodically examine `JuncTrack.loadLevel` of each used track. This may be done using timers or even more better each time when new connection is requested.  
 3. If every track load level is high then it is time to [[register new service|Beginning#services]].  
 4. Before registering new service check if _Junc_ may create new thread (see `Junc.threadable`). If no new thread can be run then there is no positive effect of new service registering.  
 5. Again - periodically examine `JuncTrack.loadLevel` of each used track. This may be done when connection is closed.  6. If no tracks work at high level, then block services with low load level track. Blocked services are forbidden to connect to.  
