@@ -67,7 +67,7 @@ This method has following type parameters:
 
 > `From` and `To` types may not be any but exact service type may put some type restrictions.
   For example, _TCP_ service may restrict `From` and `To` types to `Byte[]` or something similar.
-  If service is registered or connected with unupported types the error is returned.
+  If service is registered or connected with unsupported types the error is returned.
 
 `registerService` method takes only one argument - exact value of `Address` the service has to listen to.  
 The method returnes `Promise` resolved with `JuncService` which represents registered service or rejected with some error if occured.
